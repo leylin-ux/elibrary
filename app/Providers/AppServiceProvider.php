@@ -31,14 +31,19 @@ class AppServiceProvider extends ServiceProvider
         }
 
         \Illuminate\Support\Facades\View::composer('*', function ($view) {
-            $user = \Illuminate\Support\Facades\Auth::user() ?? \App\Models\User::where('role', 'admin')->first();
-            $isAdmin = $user ? $user->isAdmin() : true;
-
+            $user = null;
+            $isAdmin = false;
             $pendingReservationsCount = 0;
             $adminNotifications = collect();
             $unreadNotificationsCount = 0;
 
             try {
+                $user = \Illuminate\Support\Facades\Auth::user();
+                if (!$user && Schema::hasTable('users')) {
+                    $user = \App\Models\User::where('role', 'admin')->first();
+                }
+                $isAdmin = $user ? $user->isAdmin() : true;
+
                 if (Schema::hasTable('reservations')) {
                     $pendingReservationsCount = \App\Models\Reservation::where('status', 'Pending')->count();
                 }

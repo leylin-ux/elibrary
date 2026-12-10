@@ -1,6 +1,6 @@
 @props([
     'title',
-    'icon' => '✨',
+    'icon' => 'sparkles',
     'iconBg' => 'bg-amber-50 text-amber-500 border-amber-100/70',
     'books' => [],
     'viewAllUrl' => null,
@@ -10,8 +10,8 @@
     <!-- Header: Icon + Title on left, View All button on right -->
     <div class="flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl {{ $iconBg }} flex items-center justify-center text-base shadow-2xs border">
-                {{ $icon }}
+            <div class="w-9 h-9 rounded-xl {{ $iconBg }} flex items-center justify-center shadow-2xs border">
+                <x-icon :name="$icon" class="w-5 h-5" />
             </div>
             <h2 class="text-lg sm:text-xl font-bold text-slate-800 tracking-tight font-khmer">
                 {{ $title }}

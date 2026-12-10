@@ -13,8 +13,9 @@
             <!-- Academic Year Pill on top left -->
             @if(!empty($book->target_academic_year))
                 <div class="absolute top-2 left-2">
-                    <span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-indigo-600/90 backdrop-blur-xs text-white shadow-xs">
-                        🎯 {{ __('ឆ្នាំទី :year', ['year' => $book->target_academic_year]) }}
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold bg-indigo-600/90 backdrop-blur-xs text-white shadow-xs">
+                        <x-icon name="target" class="w-3 h-3" />
+                        <span>{{ __('ឆ្នាំទី :year', ['year' => $book->target_academic_year]) }}</span>
                     </span>
                 </div>
             @endif
@@ -41,6 +42,22 @@
                     </span>
                 </div>
             @endif
+
+            @auth
+                @php
+                    $cardIsSaved = $book->isSavedBy(auth()->user());
+                @endphp
+                <div class="absolute bottom-2 right-2 z-10" onclick="event.stopPropagation()">
+                    <form action="{{ route('books.toggle-save', $book) }}" method="POST" class="m-0">
+                        @csrf
+                        <button type="submit" 
+                                class="w-6 h-6 rounded-full {{ $cardIsSaved ? 'bg-amber-500 text-white' : 'bg-slate-900/60 text-white/80 hover:bg-amber-500 hover:text-white' }} backdrop-blur-xs flex items-center justify-center shadow-xs transition-colors cursor-pointer" 
+                                title="{{ $cardIsSaved ? __('បានរក្សាទុក (Saved)') : __('រក្សាទុក (Save)') }}">
+                            <svg class="w-3 h-3 {{ $cardIsSaved ? 'fill-current' : 'fill-none' }}" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                        </button>
+                    </form>
+                </div>
+            @endauth
         </div>
 
         <!-- Book Title (2 lines clamp) -->

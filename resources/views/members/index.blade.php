@@ -97,26 +97,26 @@
         <!-- Students -->
         <a href="{{ route('members.index', array_merge(request()->except(['member_type', 'fine_status']), ['member_type' => 'Student'])) }}" 
            class="px-3.5 py-2 rounded-xl font-semibold transition-all flex items-center gap-2 shrink-0 {{ request('member_type') === 'Student' ? 'bg-indigo-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50' }}">
-            <span>🎓 {{ __('Students (និស្សិត)') }} ({{ $counts['students'] }})</span>
+            <span class="inline-flex items-center gap-1.5"><x-icon name="academic-cap" class="w-4 h-4 shrink-0" /> {{ __('Students (និស្សិត)') }} ({{ $counts['students'] }})</span>
         </a>
 
         <!-- Teachers -->
         <a href="{{ route('members.index', array_merge(request()->except(['member_type', 'fine_status']), ['member_type' => 'Teacher'])) }}" 
            class="px-3.5 py-2 rounded-xl font-semibold transition-all flex items-center gap-2 shrink-0 {{ request('member_type') === 'Teacher' ? 'bg-blue-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50' }}">
-            <span>👨‍🏫 {{ __('Teachers (សាស្ត្រាចារ្យ)') }} ({{ $counts['teachers'] }})</span>
+            <span class="inline-flex items-center gap-1.5"><x-icon name="briefcase" class="w-4 h-4 shrink-0" /> {{ __('Teachers (សាស្ត្រាចារ្យ)') }} ({{ $counts['teachers'] }})</span>
         </a>
 
         <!-- General External Members -->
         <a href="{{ route('members.index', array_merge(request()->except(['member_type', 'fine_status']), ['member_type' => 'General'])) }}" 
            class="px-3.5 py-2 rounded-xl font-semibold transition-all flex items-center gap-2 shrink-0 {{ request('member_type') === 'General' && !request('fine_status') ? 'bg-amber-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50' }}">
-            <span>👤 {{ __('General/External (សមាជិកក្រៅ)') }} ({{ $counts['general'] }})</span>
+            <span class="inline-flex items-center gap-1.5"><x-icon name="user" class="w-4 h-4 shrink-0" /> {{ __('General/External (សមាជិកក្រៅ)') }} ({{ $counts['general'] }})</span>
         </a>
 
         <!-- Members with Unpaid Fines -->
         <a href="{{ route('members.index', array_merge(request()->except(['fine_status', 'member_type']), ['fine_status' => 'unpaid'])) }}" 
            class="px-3.5 py-2 rounded-xl font-semibold transition-all flex items-center gap-2 shrink-0 {{ request('fine_status') === 'unpaid' ? 'bg-rose-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50' }}">
             <span class="w-2 h-2 rounded-full bg-rose-300"></span>
-            <span>🛑 {{ __('With Unpaid Fines (ជំពាក់ប្រាក់ពិន័យ)') }} ({{ $counts['with_unpaid_fines'] }})</span>
+            <span class="inline-flex items-center gap-1.5"><x-icon name="ban" class="w-4 h-4 shrink-0" /> {{ __('With Unpaid Fines (ជំពាក់ប្រាក់ពិន័យ)') }} ({{ $counts['with_unpaid_fines'] }})</span>
         </a>
 
         <!-- Active Loans Filter -->
@@ -146,10 +146,10 @@
             <!-- Member Type Filter -->
             <select name="member_type" onchange="this.form.submit()" class="px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl outline-none">
                 <option value="">{{ __('All Types') }}</option>
-                <option value="Student" {{ request('member_type') === 'Student' ? 'selected' : '' }}>🎓 {{ __('Student') }}</option>
-                <option value="Teacher" {{ request('member_type') === 'Teacher' ? 'selected' : '' }}>👨‍🏫 {{ __('Teacher') }}</option>
-                <option value="General" {{ request('member_type') === 'General' ? 'selected' : '' }}>👤 {{ __('General / External') }}</option>
-                <option value="Staff" {{ request('member_type') === 'Staff' ? 'selected' : '' }}>🏢 {{ __('Staff') }}</option>
+                <option value="Student" {{ request('member_type') === 'Student' ? 'selected' : '' }}>{{ __('Student') }}</option>
+                <option value="Teacher" {{ request('member_type') === 'Teacher' ? 'selected' : '' }}>{{ __('Teacher') }}</option>
+                <option value="General" {{ request('member_type') === 'General' ? 'selected' : '' }}>{{ __('General / External') }}</option>
+                <option value="Staff" {{ request('member_type') === 'Staff' ? 'selected' : '' }}>{{ __('Staff') }}</option>
             </select>
 
             <!-- Academic Year Filter -->
@@ -164,9 +164,9 @@
             <!-- Status Filter -->
             <select name="status" onchange="this.form.submit()" class="px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl outline-none">
                 <option value="">{{ __('All Statuses') }}</option>
-                <option value="Active" {{ request('status') === 'Active' ? 'selected' : '' }}>🟢 {{ __('Active') }}</option>
-                <option value="Temporary" {{ request('status') === 'Temporary' ? 'selected' : '' }}>🟡 {{ __('Temporary') }}</option>
-                <option value="Suspended" {{ request('status') === 'Suspended' ? 'selected' : '' }}>🔴 {{ __('Suspended') }}</option>
+                <option value="Active" {{ request('status') === 'Active' ? 'selected' : '' }}>{{ __('Active') }}</option>
+                <option value="Temporary" {{ request('status') === 'Temporary' ? 'selected' : '' }}>{{ __('Temporary') }}</option>
+                <option value="Suspended" {{ request('status') === 'Suspended' ? 'selected' : '' }}>{{ __('Suspended') }}</option>
             </select>
 
             <button type="submit" class="px-4 py-2 bg-[#6366F1] text-white text-xs font-semibold rounded-xl hover:bg-indigo-600 transition-colors">{{ __('Filter') }}</button>
@@ -223,8 +223,8 @@
                         @if($member->isStudent())
                             <div class="flex items-center justify-between">
                                 <span class="text-slate-400">{{ __('Academic Year') }}:</span>
-                                <span class="font-bold text-indigo-700 bg-indigo-50/70 px-2 py-0.5 rounded border border-indigo-100">
-                                    🎯 {{ $member->academic_year_label }}
+                                <span class="inline-flex items-center gap-1 font-bold text-indigo-700 bg-indigo-50/70 px-2 py-0.5 rounded border border-indigo-100">
+                                    <x-icon name="target" class="w-3.5 h-3.5 shrink-0" /> {{ $member->academic_year_label }}
                                 </span>
                             </div>
                             @if($member->major)
@@ -281,8 +281,8 @@
                                 @foreach($member->borrows->take(2) as $borrow)
                                     <div class="p-2 rounded-xl bg-white border border-slate-200/70 text-xs flex items-center justify-between gap-2 shadow-2xs">
                                         <div class="truncate max-w-[170px]">
-                                            <span class="font-semibold text-slate-800 block truncate" title="{{ $borrow->book->title ?? 'N/A' }}">
-                                                📖 {{ $borrow->book->title ?? 'Book #' . $borrow->book_id }}
+                                            <span class="font-semibold text-slate-800 flex items-center gap-1 truncate" title="{{ $borrow->book->title ?? 'N/A' }}">
+                                                <x-icon name="book-open" class="w-3.5 h-3.5 text-indigo-500 shrink-0" /> <span class="truncate">{{ $borrow->book->title ?? 'Book #' . $borrow->book_id }}</span>
                                             </span>
                                             <span class="text-[10px] text-slate-400">
                                                 {{ __('Loan Date') }}: {{ \Carbon\Carbon::parse($borrow->borrow_date)->format('M d, Y') }}
@@ -303,8 +303,8 @@
 
                     <!-- Member Note Snippet (ព័ត៌មានលម្អិតសមាជិក៖ Note) -->
                     @if(!empty($member->notes))
-                        <div class="mt-3 p-2 rounded-xl bg-amber-50/60 border border-amber-200/60 text-[11px] text-slate-600 italic truncate" title="{{ $member->notes }}">
-                            📝 <span class="font-semibold text-amber-900">{{ __('Note') }}:</span> "{{ $member->notes }}"
+                        <div class="mt-3 p-2 rounded-xl bg-amber-50/60 border border-amber-200/60 text-[11px] text-slate-600 italic truncate flex items-center gap-1" title="{{ $member->notes }}">
+                            <x-icon name="edit" class="w-3.5 h-3.5 text-amber-600 shrink-0" /> <span class="font-semibold text-amber-900">{{ __('Note') }}:</span> <span class="truncate">"{{ $member->notes }}"</span>
                         </div>
                     @endif
                 </div>
@@ -402,8 +402,9 @@
                                 @if($member->borrows->isNotEmpty())
                                     <div class="space-y-1 max-w-xs">
                                         @foreach($member->borrows->take(2) as $b)
-                                            <div class="truncate text-slate-700">
-                                                <span class="font-semibold truncate">📖 {{ $b->book->title ?? 'N/A' }}</span>
+                                            <div class="truncate text-slate-700 flex items-center gap-1">
+                                                <x-icon name="book-open" class="w-3.5 h-3.5 text-indigo-500 shrink-0" />
+                                                <span class="font-semibold truncate">{{ $b->book->title ?? 'N/A' }}</span>
                                                 <span class="text-slate-400 text-[10px] ml-1">({{ \Carbon\Carbon::parse($b->borrow_date)->format('M d') }})</span>
                                             </div>
                                         @endforeach
@@ -586,16 +587,16 @@
                     <div>
                         <label class="block text-xs font-bold text-slate-700 uppercase mb-1">{{ __('Member Type') }} *</label>
                         <select name="member_type" x-model="newMemberType" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-100 outline-none bg-white">
-                            <option value="Student">🎓 {{ __('Student') }}</option>
-                            <option value="Teacher">👨‍🏫 {{ __('Teacher') }}</option>
-                            <option value="General">👤 {{ __('General / External') }}</option>
-                            <option value="Staff">🏢 {{ __('Staff') }}</option>
+                            <option value="Student">{{ __('Student') }}</option>
+                            <option value="Teacher">{{ __('Teacher') }}</option>
+                            <option value="General">{{ __('General / External') }}</option>
+                            <option value="Staff">{{ __('Staff') }}</option>
                         </select>
                     </div>
 
                     <!-- Conditional Student Fields: Academic Year & Major -->
                     <div x-show="newMemberType === 'Student'" class="sm:col-span-2 p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100 space-y-3">
-                        <span class="text-xs font-bold text-indigo-900 block">🎯 {{ __('Student Academic Information') }}</span>
+                        <span class="text-xs font-bold text-indigo-900 flex items-center gap-1.5"><x-icon name="target" class="w-4 h-4 text-indigo-600 shrink-0" /> {{ __('Student Academic Information') }}</span>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">{{ __('Academic Year (ឆ្នាំសិក្សា)') }} *</label>
@@ -645,7 +646,7 @@
                 <div class="pt-3 border-t border-slate-100">
                     <label class="flex items-center gap-2 cursor-pointer select-none">
                         <input type="checkbox" name="issue_initial_book" value="1" x-model="issueInitialBook" class="w-4 h-4 text-[#1E3A8A] rounded border-slate-300 focus:ring-indigo-500">
-                        <span class="text-xs font-bold text-[#1E3A8A]">📖 {{ __('Issue Initial Book Loan') }}</span>
+                        <span class="text-xs font-bold text-[#1E3A8A] inline-flex items-center gap-1.5"><x-icon name="book-open" class="w-4 h-4 shrink-0" /> {{ __('Issue Initial Book Loan') }}</span>
                     </label>
 
                     <div x-show="issueInitialBook" x-transition class="mt-3 p-4 rounded-2xl bg-slate-50 border border-blue-100 space-y-3">
@@ -655,7 +656,7 @@
                                 <option value="">-- {{ __('Select Book to Loan') }} --</option>
                                 @foreach($availableBooks as $book)
                                     <option value="{{ $book->id }}">
-                                        {{ $book->title }} ({{ $book->available_copies }} {{ __('In Stock') }} - 📍 {{ $book->location_shelf }})
+                                        {{ $book->title }} ({{ $book->available_copies }} {{ __('In Stock') }} - {{ $book->location_shelf }})
                                     </option>
                                 @endforeach
                             </select>
@@ -714,16 +715,16 @@
                     <div>
                         <label class="block text-xs font-bold text-slate-700 uppercase mb-1">{{ __('Member Type') }} *</label>
                         <select name="member_type" x-model="currentMember.member_type" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-100 outline-none bg-white">
-                            <option value="Student">🎓 {{ __('Student') }}</option>
-                            <option value="Teacher">👨‍🏫 {{ __('Teacher') }}</option>
-                            <option value="General">👤 {{ __('General') }}</option>
-                            <option value="Staff">🏢 {{ __('Staff') }}</option>
+                            <option value="Student">{{ __('Student') }}</option>
+                            <option value="Teacher">{{ __('Teacher') }}</option>
+                            <option value="General">{{ __('General') }}</option>
+                            <option value="Staff">{{ __('Staff') }}</option>
                         </select>
                     </div>
 
                     <!-- Conditional Student: Academic Year & Major -->
                     <div x-show="currentMember.member_type === 'Student'" class="sm:col-span-2 p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-100 space-y-2.5">
-                        <span class="text-xs font-bold text-indigo-900 block">🎯 {{ __('Student Academic Information') }}</span>
+                        <span class="text-xs font-bold text-indigo-900 flex items-center gap-1.5"><x-icon name="target" class="w-4 h-4 text-indigo-600 shrink-0" /> {{ __('Student Academic Information') }}</span>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">{{ __('Academic Year (ឆ្នាំសិក្សា)') }}</label>

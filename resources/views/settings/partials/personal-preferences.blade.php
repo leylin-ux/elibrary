@@ -1,7 +1,8 @@
 <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-xs space-y-6">
     <div class="border-b border-slate-100 pb-4">
         <h3 class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
-            <span>⚙️ {{ __('Personal Settings & Preferences') }}</span>
+            <x-icon name="cog" class="w-5 h-5 text-[#1E3A8A] shrink-0" />
+            <span>{{ __('Personal Settings & Preferences') }}</span>
         </h3>
         <p class="text-xs text-slate-500 mt-0.5">
             {{ __('Configure your preferred display language and personal notification alerts.') }}
@@ -14,7 +15,8 @@
         <!-- 1. Preferred Language -->
         <div class="space-y-3">
             <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2">
-                <span>🌐 {{ __('Preferred System Language') }}</span>
+                <x-icon name="globe" class="w-4 h-4 text-[#1E3A8A] shrink-0" />
+                <span>{{ __('Preferred System Language') }}</span>
             </h4>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -23,7 +25,7 @@
                            {{ ($user->preferred_locale ?? session('locale', 'km')) === 'km' ? 'checked' : '' }}
                            class="text-[#1E3A8A] focus:ring-[#1E3A8A]">
                     <div class="flex items-center gap-3">
-                        <span class="text-2xl">🇰🇭</span>
+                        <x-icon name="flag-km" class="w-7 h-5 rounded-[3px] shadow-xs shrink-0" />
                         <div>
                             <span class="block text-sm font-bold text-slate-800">ភាសាខ្មែរ (Khmer)</span>
                             <span class="text-xs text-slate-400">{{ __('Default national library language') }}</span>
@@ -36,7 +38,7 @@
                            {{ ($user->preferred_locale ?? session('locale', 'km')) === 'en' ? 'checked' : '' }}
                            class="text-[#1E3A8A] focus:ring-[#1E3A8A]">
                     <div class="flex items-center gap-3">
-                        <span class="text-2xl">🇬🇧</span>
+                        <x-icon name="flag-en" class="w-7 h-5 rounded-[3px] shadow-xs shrink-0" />
                         <div>
                             <span class="block text-sm font-bold text-slate-800">English (International)</span>
                             <span class="text-xs text-slate-400">{{ __('Global academic terminology') }}</span>
@@ -49,14 +51,15 @@
         <!-- 2. Personal Notifications -->
         <div class="space-y-3 pt-4 border-t border-slate-100">
             <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2">
-                <span>🔔 {{ __('Personal Notifications') }}</span>
+                <x-icon name="bell" class="w-4 h-4 text-[#1E3A8A] shrink-0" />
+                <span>{{ __('Personal Notifications') }}</span>
             </h4>
 
             <div class="space-y-3">
                 <!-- Toggle 1: Email alerts -->
                 <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-50/80 border border-slate-100">
                     <div>
-                        <span class="block text-sm font-bold text-slate-800">📧 {{ __('Receive Email Alerts on Loan & Return') }}</span>
+                        <span class="flex items-center gap-1.5 text-sm font-bold text-slate-800"><x-icon name="mail" class="w-4 h-4 text-blue-600 shrink-0" /> {{ __('Receive Email Alerts on Loan & Return') }}</span>
                         <span class="text-xs text-slate-500">{{ __('Sends receipt updates and transaction logs to your registered email.') }}</span>
                     </div>
                     <label class="relative inline-flex items-center cursor-pointer">
@@ -70,7 +73,7 @@
                 <!-- Toggle 2: Borrow due date reminders -->
                 <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-50/80 border border-slate-100">
                     <div>
-                        <span class="block text-sm font-bold text-slate-800">⏰ {{ __('Receive Due Date Overdue Reminders') }}</span>
+                        <span class="flex items-center gap-1.5 text-sm font-bold text-slate-800"><x-icon name="clock" class="w-4 h-4 text-amber-600 shrink-0" /> {{ __('Receive Due Date Overdue Reminders') }}</span>
                         <span class="text-xs text-slate-500">{{ __('Receive friendly alerts before your book reaches its due return date.') }}</span>
                     </div>
                     <label class="relative inline-flex items-center cursor-pointer">
@@ -84,7 +87,7 @@
                 <!-- Toggle 3: Hold ready alert -->
                 <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-50/80 border border-slate-100">
                     <div>
-                        <span class="block text-sm font-bold text-slate-800">📦 {{ __('Receive Notification when Hold Book Arrives') }}</span>
+                        <span class="flex items-center gap-1.5 text-sm font-bold text-slate-800"><x-icon name="archive" class="w-4 h-4 text-indigo-600 shrink-0" /> {{ __('Receive Notification when Hold Book Arrives') }}</span>
                         <span class="text-xs text-slate-500">{{ __('Notifies you immediately when your reserved book is prepared for pickup.') }}</span>
                     </div>
                     <label class="relative inline-flex items-center cursor-pointer">
@@ -98,7 +101,7 @@
                 <!-- Toggle 4: Sound effect alerts -->
                 <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-50/80 border border-slate-100">
                     <div>
-                        <span class="block text-sm font-bold text-slate-800">🔔 {{ __('Enable Sound & Chime Effects in Portal') }}</span>
+                        <span class="flex items-center gap-1.5 text-sm font-bold text-slate-800"><x-icon name="bell" class="w-4 h-4 text-emerald-600 shrink-0" /> {{ __('Enable Sound & Chime Effects in Portal') }}</span>
                         <span class="text-xs text-slate-500">{{ __('Plays polite audible sounds during notifications, book browsing, and actions.') }}</span>
                     </div>
                     <label class="relative inline-flex items-center cursor-pointer">

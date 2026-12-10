@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Book;
 use App\Models\Category;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class BookController extends Controller
 {
@@ -849,9 +851,18 @@ class BookController extends Controller
             $book->refresh();
         }
 
-        $pdfPath = public_path(ltrim($book->pdf_file, '/'));
+        $cleanPath = ltrim($book->pdf_file, '/');
+        $pdfPath = public_path($cleanPath);
+        if (!file_exists($pdfPath)) {
+            $storagePath = storage_path('app/public/' . preg_replace('/^storage\//', '', $cleanPath));
+            if (file_exists($storagePath)) {
+                $pdfPath = $storagePath;
+            }
+        }
+
         if (file_exists($pdfPath)) {
-            $downloadName = \Illuminate\Support\Str::slug($book->title) . '.pdf';
+            $slug = \Illuminate\Support\Str::slug($book->title);
+            $downloadName = ($slug !== '' ? $slug : ('book-' . $book->id)) . '.pdf';
             return response()->download($pdfPath, $downloadName);
         }
 
@@ -873,6 +884,28 @@ class BookController extends Controller
             session()->put($sessionKey, now()->timestamp);
             $book->refresh();
         }
+
+        if (auth()->check()) {
+            $history = \App\Models\ReadingHistory::where('user_id', auth()->id())
+                ->where('book_id', $book->id)
+                ->first();
+
+            if ($history) {
+                $history->last_read_at = now();
+                $history->read_count = ($history->read_count ?? 0) + 1;
+                $history->status = 'reading';
+                $history->save();
+            } else {
+                \App\Models\ReadingHistory::create([
+                    'user_id' => auth()->id(),
+                    'book_id' => $book->id,
+                    'last_read_at' => now(),
+                    'read_count' => 1,
+                    'status' => 'reading',
+                ]);
+            }
+        }
+
         $pdfUrl = $book->pdf_file ?: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf';
         if (!str_starts_with($pdfUrl, 'http://') && !str_starts_with($pdfUrl, 'https://')) {
             $pdfUrl = asset(ltrim($pdfUrl, '/'));

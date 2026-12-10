@@ -6,6 +6,7 @@ use App\Http\Controllers\BookController;
 use App\Http\Controllers\BorrowController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MemberController;
+use App\Http\Controllers\MemberSavedAndHistoryController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SettingController;
 
@@ -46,6 +47,8 @@ Route::post('/register', [AuthController::class, 'register']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::post('/forgot-password', [AuthController::class, 'forgotPassword'])->name('password.forgot');
 Route::post('/reset-password-direct', [AuthController::class, 'resetPasswordDirect'])->name('password.reset.direct');
+Route::get('/reset-password/{token}', [AuthController::class, 'showResetPasswordForm'])->name('password.reset');
+Route::post('/reset-password', [AuthController::class, 'submitResetPassword'])->name('password.update');
 Route::get('/refresh-csrf', function () {
     return response()->json(['token' => csrf_token()]);
 })->name('csrf.refresh');
@@ -53,6 +56,25 @@ Route::get('/refresh-csrf', function () {
 // Real Google OAuth 2.0
 Route::get('/auth/google', [AuthController::class, 'redirectToGoogle'])->name('auth.google');
 Route::get('/auth/google/callback', [AuthController::class, 'handleGoogleCallback'])->name('auth.google.callback');
+
+// Public Storage File Delivery for Mobile App & Browser
+Route::get('/storage/uploads/{folder}/{filename}', function ($folder, $filename) {
+    $path = storage_path('app/public/uploads/' . $folder . '/' . $filename);
+    if (!file_exists($path)) {
+        $path = public_path('uploads/' . $folder . '/' . $filename);
+    }
+    if (!file_exists($path)) {
+        abort(404, 'File not found on server.');
+    }
+    $mime = str_ends_with(strtolower($filename), '.pdf') ? 'application/pdf' : (mime_content_type($path) ?: 'application/octet-stream');
+    return response()->file($path, [
+        'Content-Type' => $mime,
+        'Content-Disposition' => 'inline; filename="' . basename($filename) . '"',
+        'Access-Control-Allow-Origin' => '*',
+        'Access-Control-Allow-Methods' => 'GET, HEAD, OPTIONS',
+        'Access-Control-Allow-Headers' => '*',
+    ]);
+})->where('filename', '.*');
 
 // Core App Routes: Redirect to login if guest, or dashboard if already authenticated
 Route::get('/', function () {
@@ -75,6 +97,16 @@ Route::middleware('auth')->group(function () {
     Route::get('/books/{book}/read', [BookController::class, 'readPdf'])->name('books.read');
     Route::post('/books/{book}/extract-cover', [BookController::class, 'extractCover'])->name('books.extract-cover')->middleware('admin');
     Route::resource('books', BookController::class);
+
+    // Member Saved Books (សៀវភៅរក្សាទុក)
+    Route::get('/saved-books', [MemberSavedAndHistoryController::class, 'savedBooks'])->name('books.saved');
+    Route::post('/books/{book}/toggle-save', [MemberSavedAndHistoryController::class, 'toggleSave'])->name('books.toggle-save');
+    Route::delete('/books/{book}/unsave', [MemberSavedAndHistoryController::class, 'unsave'])->name('books.unsave');
+
+    // Member Reading History (ប្រវត្តិការអាន)
+    Route::get('/reading-history', [MemberSavedAndHistoryController::class, 'readingHistory'])->name('books.history');
+    Route::post('/books/{book}/mark-completed', [MemberSavedAndHistoryController::class, 'markCompleted'])->name('books.mark-completed');
+    Route::post('/reading-history/clear', [MemberSavedAndHistoryController::class, 'clearHistory'])->name('books.history.clear');
 
 
     // Member self-service reservation

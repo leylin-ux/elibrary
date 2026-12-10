@@ -92,7 +92,7 @@
             });
             const data = await res.json();
             if (res.ok && data.success) {
-                this.triggerToast('{{ __('🎉 បានស្រង់យករូបគម្របជោគជ័យ') }}', '{{ __('បានចាប់យករូបគម្របទំព័រទី១ ពី PDF និងរក្សាទុកក្នុងប្រព័ន្ធរួចរាល់!') }}', 'success');
+                this.triggerToast('{{ __('បានស្រង់យករូបគម្របជោគជ័យ') }}', '{{ __('បានចាប់យករូបគម្របទំព័រទី១ ពី PDF និងរក្សាទុកក្នុងប្រព័ន្ធរួចរាល់!') }}', 'success');
                 setTimeout(() => window.location.reload(), 900);
             } else {
                 this.triggerToast('{{ __('បរាជ័យ') }}', data.message || '{{ __('មិនអាចស្រង់យករូបគម្របបានទេ។') }}', 'error');
@@ -134,7 +134,7 @@
             if (data.approved_book_ids && data.approved_book_ids.includes(bookId)) {
                 if (this.resState !== 'approved') {
                     this.resState = 'approved';
-                    this.triggerToast('{{ __('🎉 បានកក់ជោគជ័យ') }}', '{{ __('Admin បានទទួលការកក់សៀវភៅរបស់អ្នករួចរាល់ហើយ! លោកអ្នកអាចមកទទួលសៀវភៅបាន។') }}', 'success');
+                    this.triggerToast('{{ __('បានកក់ជោគជ័យ') }}', '{{ __('Admin បានទទួលការកក់សៀវភៅរបស់អ្នករួចរាល់ហើយ! លោកអ្នកអាចមកទទួលសៀវភៅបាន។') }}', 'success');
                 }
             } else if (data.pending_book_ids && data.pending_book_ids.includes(bookId)) {
                 this.resState = 'pending';
@@ -212,6 +212,22 @@
                 </a>
             @endif
 
+            @auth
+                @php
+                    $isBookSaved = $book->isSavedBy(auth()->user());
+                @endphp
+                <!-- Toggle Save Book (Bookmark) -->
+                <form action="{{ route('books.toggle-save', $book) }}" method="POST" class="m-0">
+                    @csrf
+                    <button type="submit" 
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 {{ $isBookSaved ? 'bg-amber-50 border-amber-300 text-amber-700' : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-amber-50 hover:text-amber-700' }} border text-xs sm:text-sm font-semibold rounded-xl transition-all shadow-xs"
+                            title="{{ $isBookSaved ? __('ដកចេញពីបញ្ជីរក្សាទុក') : __('រក្សាទុកសម្រាប់អានពេលក្រោយ') }}">
+                        <svg class="w-4 h-4 {{ $isBookSaved ? 'fill-amber-500 text-amber-500' : 'fill-none text-slate-500' }}" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                        <span>{{ $isBookSaved ? __('បានរក្សាទុក') : __('រក្សាទុក (Save)') }}</span>
+                    </button>
+                </form>
+            @endauth
+
             @if($layoutIsAdmin)
                 @if($book->pdf_file)
                     <button type="button" 
@@ -220,7 +236,7 @@
                             title="{{ __('ស្វ័យប្រវត្តិចាប់យករូបគម្របទំព័រទី១ ពីឯកសារ PDF') }}"
                             class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 text-indigo-700 text-xs sm:text-sm font-semibold rounded-xl transition-all shadow-xs cursor-pointer">
                         <span x-show="!isDirectExtracting" class="flex items-center gap-1">
-                            <span>⚡</span>
+                            <x-icon name="bolt" class="w-3.5 h-3.5 shrink-0" />
                             <span class="hidden sm:inline">{{ __('ស្រង់គម្របពី PDF') }}</span>
                         </span>
                         <span x-show="isDirectExtracting" class="flex items-center gap-1 animate-pulse">
@@ -259,13 +275,13 @@
                 <template x-if="resState === 'approved'">
                     <span class="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-bold rounded-xl shadow-xs">
                         <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
-                        <span>{{ __('✓ បានកក់ជោគជ័យ') }}</span>
+                        <span>{{ __('បានកក់ជោគជ័យ') }}</span>
                     </span>
                 </template>
                 <template x-if="resState === 'pending'">
                     <span class="inline-flex items-center gap-1.5 px-4 py-2 bg-amber-50 text-amber-700 border border-amber-200 text-xs sm:text-sm font-bold rounded-xl shadow-xs animate-pulse">
                         <svg class="w-4 h-4 text-amber-500 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>
-                        <span>{{ __('🕒 រង់ចាំ Admin ទទួលការកក់') }}</span>
+                        <span>{{ __('រង់ចាំ Admin ទទួលការកក់') }}</span>
                     </span>
                 </template>
                 <template x-if="resState === 'none'">
@@ -282,6 +298,11 @@
                         <span x-text="isReserving ? '{{ __('កំពុងផ្ញើសារការកក់...') }}' : '{{ __('Reserve This Book') }}'"></span>
                     </button>
                 </template>
+            @else
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold rounded-xl">
+                    <x-icon name="alert-triangle" class="w-4 h-4 shrink-0" />
+                    <span>{{ __('សៀវភៅខ្ចីអស់ហើយ • អាចអាន PDF បានធម្មតា') }}</span>
+                </span>
             @endif
         </div>
     </div>
@@ -300,8 +321,8 @@
                     
                     <!-- Shelf Location Tag -->
                     <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                        <span class="px-3 py-1 rounded-lg bg-slate-900/85 backdrop-blur-md text-white text-xs font-mono">
-                            📍 {{ $book->location_shelf }}
+                        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-slate-900/85 backdrop-blur-md text-white text-xs font-mono">
+                            <x-icon name="pin" class="w-3.5 h-3.5 text-rose-400 shrink-0" /> {{ $book->location_shelf }}
                         </span>
                     </div>
                 </div>
@@ -368,13 +389,27 @@
                         </a>
                     @endif
 
+                    @auth
+                        @php
+                            $isBookSaved = $book->isSavedBy(auth()->user());
+                        @endphp
+                        <form action="{{ route('books.toggle-save', $book) }}" method="POST" class="w-full m-0">
+                            @csrf
+                            <button type="submit" 
+                                    class="w-full py-2.5 rounded-xl {{ $isBookSaved ? 'bg-amber-50 border-amber-300 text-amber-800' : 'bg-slate-100 hover:bg-amber-50 text-slate-700 hover:text-amber-800 border-slate-200' }} border text-xs font-bold text-center flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer">
+                                <svg class="w-4 h-4 {{ $isBookSaved ? 'fill-amber-500 text-amber-500' : 'fill-none text-slate-500' }}" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                                <span>{{ $isBookSaved ? __('បានរក្សាទុកក្នុងបញ្ជីអាន') : __('រក្សាទុកសម្រាប់អានពេលក្រោយ') }}</span>
+                            </button>
+                        </form>
+                    @endauth
+
                     @if($layoutIsAdmin && $book->pdf_file)
                         <button type="button" 
                                 @click="extractDirectCover()" 
                                 :disabled="isDirectExtracting"
                                 class="w-full py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold text-center flex items-center justify-center gap-1.5 transition-all shadow-xs cursor-pointer">
                             <span x-show="!isDirectExtracting" class="flex items-center gap-1.5">
-                                <span>⚡</span>
+                                <span><x-icon name="bolt" class="w-4 h-4 inline-block" /></span>
                                 <span>{{ __('ស្រង់យករូបគម្របពី PDF (Extract Cover)') }}</span>
                             </span>
                             <span x-show="isDirectExtracting" class="flex items-center gap-1.5 animate-pulse text-indigo-600">
@@ -414,14 +449,14 @@
 
                 <div class="flex items-center justify-between">
                     <span class="text-slate-400 font-medium">{{ __('Shelf Location') }}</span>
-                    <span class="font-mono font-bold text-slate-800">📍 {{ $book->location_shelf }}</span>
+                    <span class="font-mono font-bold text-slate-800 inline-flex items-center gap-1"><x-icon name="pin" class="w-3.5 h-3.5 text-rose-500 shrink-0" /> {{ $book->location_shelf }}</span>
                 </div>
 
                 @if(!empty($book->target_academic_year))
                     <div class="flex items-center justify-between pt-1 border-t border-slate-100">
                         <span class="text-slate-400 font-medium">{{ __('Target Academic Year') }}</span>
-                        <span class="font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-lg border border-indigo-100 text-xs">
-                            🎯 {{ $book->target_academic_year_label }}
+                        <span class="inline-flex items-center gap-1 font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-lg border border-indigo-100 text-xs">
+                            <x-icon name="target" class="w-3.5 h-3.5 shrink-0" /> {{ $book->target_academic_year_label }}
                         </span>
                     </div>
                 @endif
@@ -637,17 +672,17 @@
                     </h3>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div class="p-4 rounded-2xl bg-blue-50/60 border border-blue-100">
-                            <span class="text-xs text-blue-600 font-bold block mb-1">📅 {{ __('Loan Period') }}</span>
+                            <span class="text-xs text-blue-600 font-bold flex items-center gap-1 mb-1"><x-icon name="calendar" class="w-3.5 h-3.5 shrink-0" /> {{ __('Loan Period') }}</span>
                             <span class="text-sm font-semibold text-slate-800">{{ __('14 Days Standard') }}</span>
                             <p class="text-[11px] text-slate-500 mt-1">{{ __('Return in person to the circulation desk before the due date.') }}</p>
                         </div>
                         <div class="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-100">
-                            <span class="text-xs text-indigo-600 font-bold block mb-1">📚 {{ __('Quota Limit') }}</span>
+                            <span class="text-xs text-indigo-600 font-bold flex items-center gap-1 mb-1"><x-icon name="books" class="w-3.5 h-3.5 shrink-0" /> {{ __('Quota Limit') }}</span>
                             <span class="text-sm font-semibold text-slate-800">{{ __('3 - 5 Books Concurrent') }}</span>
                             <p class="text-[11px] text-slate-500 mt-1">{{ __('Students can borrow up to 3 books; Faculty up to 5 books.') }}</p>
                         </div>
                         <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-100">
-                            <span class="text-xs text-amber-600 font-bold block mb-1">⏳ {{ __('Hold Pickup') }}</span>
+                            <span class="text-xs text-amber-600 font-bold flex items-center gap-1 mb-1"><x-icon name="clock" class="w-3.5 h-3.5 shrink-0" /> {{ __('Hold Pickup') }}</span>
                             <span class="text-sm font-semibold text-slate-800">{{ __('48 Hours Hold Shelf') }}</span>
                             <p class="text-[11px] text-slate-500 mt-1">{{ __('Once approved, the book is held at the front desk for 48 hours.') }}</p>
                         </div>
@@ -656,7 +691,7 @@
                     @if($book->available_copies > 0)
                         <div class="mt-4 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div class="flex items-center gap-3">
-                                <span class="text-3xl">📖</span>
+                                <span class="text-3xl text-blue-600 flex items-center justify-center"><x-icon name="book-open" class="w-8 h-8" /></span>
                                 <div>
                                     <h4 class="font-bold text-emerald-900 text-sm">{{ __('This book is available in stock!') }}</h4>
                                     <p class="text-xs text-emerald-700 mt-0.5">{{ __('Place an online reservation or bring your Library Card to the front desk.') }}</p>
@@ -670,12 +705,19 @@
                             </form>
                         </div>
                     @else
-                        <div class="mt-4 p-5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-3 text-slate-500 text-xs">
-                            <span class="text-3xl">⏳</span>
-                            <div>
-                                <p class="font-semibold text-slate-700 text-sm">{{ __('All physical copies are currently checked out.') }}</p>
-                                <p class="mt-0.5">{{ __('You can read the entire digital version online right now with our In-App PDF Reader above.') }}</p>
+                        <div class="mt-4 p-5 rounded-2xl bg-amber-50/70 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-center gap-3">
+                                <span class="text-3xl text-amber-600 flex items-center justify-center"><x-icon name="alert-triangle" class="w-8 h-8" /></span>
+                                <div>
+                                    <p class="font-bold text-amber-900 text-sm">{{ __('សៀវភៅនេះមានគេខ្ចីអស់ពីស្តុកហើយ (0 ក្បាលនៅសល់)') }}</p>
+                                    <p class="mt-0.5 text-xs text-amber-800">{{ __('សៀវភៅក្រដាសត្រូវបានខ្ចីអស់ហើយ តែលោកអ្នកអាចបើកមើលជា PDF បានធម្មតា!') }}</p>
+                                </div>
                             </div>
+                            @if($book->pdf_file)
+                                <a href="{{ route('books.read', $book) }}" target="_blank" class="px-5 py-2.5 rounded-xl bg-[#1E3A8A] hover:bg-blue-900 text-white text-xs font-bold shadow-md transition-all shrink-0 text-center">
+                                    <span class="inline-flex items-center gap-1.5"><x-icon name="book-open" class="w-4 h-4 shrink-0" /> {{ __('បើកអាន PDF ឥឡូវនេះ') }}</span>
+                                </a>
+                            @endif
                         </div>
                     @endif
                 </div>
@@ -736,8 +778,9 @@
 
                     <!-- Smart Academic Year & Major Recommendation in Edit (ការណែនាំតាមឆ្នាំសិក្សា) -->
                     <div class="sm:col-span-2 p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-100 space-y-2.5">
-                        <span class="text-xs font-bold text-indigo-900 block flex items-center gap-1.5">
-                            <span>🎯 {{ __('Smart Academic Recommendation (ការណែនាំតាមឆ្នាំសិក្សា)') }}</span>
+                        <span class="text-xs font-bold text-indigo-900 flex items-center gap-1.5">
+                            <x-icon name="target" class="w-4 h-4 text-indigo-600 shrink-0" />
+                            <span>{{ __('Smart Academic Recommendation (ការណែនាំតាមឆ្នាំសិក្សា)') }}</span>
                         </span>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
@@ -764,7 +807,7 @@
                             <span>{{ __('Book Cover Image') }}</span>
                             <template x-if="autoCoverExtracted">
                                 <span class="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
-                                    ⚡ {{ __('ស្រង់ពីទំព័រទី១ នៃ PDF') }}
+                                    <x-icon name="bolt" class="w-3.5 h-3.5 inline-block shrink-0" /> {{ __('ស្រង់ពីទំព័រទី១ នៃ PDF') }}
                                 </span>
                             </template>
                         </label>
@@ -790,19 +833,17 @@
                                     <span>{{ __('Choose Cover Image') }}</span>
                                     <input type="file" name="cover_image_file" accept="image/*" class="hidden" @change="if ($event.target.files.length) { coverPreview = URL.createObjectURL($event.target.files[0]); coverFileName = $event.target.files[0].name; autoCoverExtracted = false; pdfCoverData = ''; }">
                                 </label>
-                                <p class="text-[11px] text-slate-500 mt-1.5 truncate" x-text="coverFileName ? '📄 ' + coverFileName : (autoCoverExtracted ? '✓ {{ __('បានស្រង់យករូបគម្របទំព័រទី១ ពី File PDF') }}' : '{{ __('Keep current file or upload a new replacement') }}')"></p>
+                                <p class="text-[11px] text-slate-500 mt-1.5 truncate" x-text="coverFileName ? coverFileName : (autoCoverExtracted ? '{{ __('បានស្រង់យករូបគម្របទំព័រទី១ ពី File PDF') }}' : '{{ __('Keep current file or upload a new replacement') }}')"></p>
                             </div>
                         </div>
-                        <div class="mt-1.5">
-                            <input type="url" name="cover_image" x-model="currentBook.cover_image" placeholder="{{ __('Or enter direct URL') }} (https://...)" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-600 focus:ring-2 focus:ring-indigo-100 outline-none">
-                        </div>
+                        <input type="hidden" name="cover_image" x-model="currentBook.cover_image">
                     </div>
 
                     <!-- PDF Document Upload in Edit (ឯកសារ PDF មែនទែន) -->
                     <div class="sm:col-span-2">
                         <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5 flex items-center justify-between">
                             <span>{{ __('Real PDF Document') }}</span>
-                            <span class="text-[11px] font-medium text-indigo-600">⚡ {{ __('ស្វ័យប្រវត្តិចាប់យករូបគម្របទំព័រទី១') }}</span>
+                            <span class="text-[11px] font-medium text-indigo-600 inline-flex items-center gap-1"><x-icon name="bolt" class="w-3.5 h-3.5 shrink-0" /> {{ __('ស្វ័យប្រវត្តិចាប់យករូបគម្របទំព័រទី១') }}</span>
                         </label>
                         <div class="p-3.5 bg-slate-50/80 border border-dashed border-slate-300 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center gap-3.5 transition-all hover:bg-slate-50 hover:border-rose-300">
                             <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-500 border border-rose-100 flex items-center justify-center shrink-0 shadow-xs">
@@ -820,7 +861,7 @@
                                                 @click="extractCurrentPdfCover()" 
                                                 :disabled="isExtractingCover"
                                                 class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold border border-indigo-200 transition-all cursor-pointer">
-                                            <span x-show="!isExtractingCover">⚡ {{ __('ស្រង់រូបគម្របពី PDF បច្ចុប្បន្ន') }}</span>
+                                            <span x-show="!isExtractingCover" class="inline-flex items-center gap-1"><x-icon name="bolt" class="w-3.5 h-3.5 shrink-0" /> {{ __('ស្រង់រូបគម្របពី PDF បច្ចុប្បន្ន') }}</span>
                                             <span x-show="isExtractingCover" class="animate-pulse flex items-center gap-1">
                                                 <svg class="w-3.5 h-3.5 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>
                                                 {{ __('កំពុងស្រង់...') }}
@@ -828,7 +869,7 @@
                                         </button>
                                     </template>
                                 </div>
-                                <p class="text-[11px] text-slate-500 mt-1.5 font-mono truncate" x-text="pdfFileName ? '📕 ' + pdfFileName : (currentBook.pdf_file ? '✓ {{ __('Current PDF Document') }}' : '{{ __('Supports PDF up to 1GB (ប្រព័ន្ធស្រង់ទំព័រទី១ ជាគម្របស្វ័យប្រវត្តិ)') }}')"></p>
+                                <p class="text-[11px] text-slate-500 mt-1.5 font-mono truncate" x-text="pdfFileName ? pdfFileName : (currentBook.pdf_file ? '{{ __('Current PDF Document') }}' : '{{ __('Supports PDF up to 1GB (ប្រព័ន្ធស្រង់ទំព័រទី១ ជាគម្របស្វ័យប្រវត្តិ)') }}')"></p>
                                 <div x-show="isExtractingCover" class="mt-1 flex items-center gap-1.5 text-xs font-semibold text-indigo-600 animate-pulse">
                                     <svg class="w-3.5 h-3.5 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>
                                     <span>{{ __('កំពុងស្រង់យករូបគម្របទំព័រទី១ ពី PDF ដោយស្វ័យប្រវត្តិ...') }}</span>
@@ -911,7 +952,7 @@
             </div>
             <p class="text-xs text-slate-600 leading-relaxed font-medium" x-text="toastMessage"></p>
             <p class="text-[10px] text-slate-400 mt-1 flex items-center gap-1">
-                <span>🔔</span>
+                <x-icon name="bell" class="w-3 h-3 text-slate-400 shrink-0" />
                 <span>{{ __('ប្រព័ន្ធជូនដំណឹងស្វ័យប្រវត្តិ') }}</span>
             </p>
         </div>

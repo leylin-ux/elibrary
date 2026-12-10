@@ -167,7 +167,7 @@ class BorrowController extends Controller
         }
 
         if ($book->available_copies <= 0) {
-            return back()->with('error', __('Book is not currently available for borrowing.'));
+            return back()->with('error', __('សៀវភៅនេះមានគេខ្ចីអស់ពីស្តុកហើយ (0 ក្បាល)។ ប៉ុន្តែសមាជិកនៅតែអាចបើកមើលជា PDF បានធម្មតា។'));
         }
 
         DB::transaction(function () use ($validated, $patron, $book, $user) {
@@ -200,7 +200,7 @@ class BorrowController extends Controller
                         'reservation_id' => $resObj->id,
                         'type' => 'book_issued',
                         'recipient_role' => 'user',
-                        'title' => '📖 បានទទួល (Book Received)',
+                        'title' => 'បានទទួល (Book Received)',
                         'message' => 'លោកអ្នកបានទទួលសៀវភៅ "' . $book->title . '" រួចរាល់ហើយ! ថ្ងៃត្រូវសងគឺ ' . $dueFormatted . '។',
                         'action_url' => route('borrows.index'),
                         'is_read' => false,
@@ -213,7 +213,7 @@ class BorrowController extends Controller
                         'reservation_id' => $resObj->id,
                         'type' => 'book_issued_admin',
                         'recipient_role' => 'admin',
-                        'title' => '✅ ទទួលរួចហើយ (Book Handed Over)',
+                        'title' => 'ទទួលរួចហើយ (Book Handed Over)',
                         'message' => 'សមាជិក ' . $patron->name . ' បានមកទទួលសៀវភៅ "' . $book->title . '" រួចរាល់ហើយ! ថ្ងៃត្រូវសងគឺ ' . $dueFormatted . '។',
                         'action_url' => route('borrows.index'),
                         'is_read' => false,
@@ -460,13 +460,14 @@ class BorrowController extends Controller
 
         // Check if book has available copies
         if ($book->available_copies <= 0) {
+            $outMsg = __('សៀវភៅនេះមានគេខ្ចីអស់ពីស្តុកហើយ (0 ក្បាល) តែលោកអ្នកអាចបើកមើលជា PDF បានធម្មតា!');
             if ($request->expectsJson() || $request->ajax() || $request->wantsJson()) {
                 return response()->json([
                     'success' => false,
-                    'message' => __('Sorry, this book is currently out of stock.'),
+                    'message' => $outMsg,
                 ], 422);
             }
-            return back()->with('error', __('Sorry, this book is currently out of stock.'));
+            return back()->with('error', $outMsg);
         }
 
         // Check if user already has an active reservation for this book
@@ -495,7 +496,7 @@ class BorrowController extends Controller
             'notes' => $request->input('notes') ?? 'Member reservation placed online',
         ]);
 
-        // 🔔 Create Real Message / Notification for Admin
+        // Create Real Message / Notification for Admin
         \App\Models\AdminNotification::create([
             'user_id' => $user->id,
             'book_id' => $book->id,
@@ -667,7 +668,7 @@ class BorrowController extends Controller
             }
         });
 
-        // 🔔 Create Message / Notification for User: Reservation Accepted by Admin!
+        // Create Message / Notification for User: Reservation Accepted by Admin!
         if ($reservation->user_id) {
             $bookTitle = $reservation->book?->title ?? __('Book');
             $deadline = Carbon::now()->addHours($hours)->format('d/m/Y H:i');
@@ -677,7 +678,7 @@ class BorrowController extends Controller
                 'reservation_id' => $reservation->id,
                 'type' => 'reservation_approved',
                 'recipient_role' => 'user',
-                'title' => '🎉 បានកក់ជោគជ័យ (Reservation Approved)',
+                'title' => 'បានកក់ជោគជ័យ (Reservation Approved)',
                 'message' => 'Admin បានទទួលការកក់សៀវភៅ "' . $bookTitle . '" របស់អ្នករួចរាល់ហើយ! សូមមកទទួលយកនៅបណ្ណាល័យមុនម៉ោង ' . $deadline . ' (កូដកក់៖ ' . $reservation->reservation_code . ')។',
                 'action_url' => route('reservations.index'),
                 'is_read' => false,
@@ -741,7 +742,7 @@ class BorrowController extends Controller
                 'reservation_id' => $reservation->id,
                 'type' => 'book_issued',
                 'recipient_role' => 'user',
-                'title' => '📖 បានទទួល (Book Received)',
+                'title' => 'បានទទួល (Book Received)',
                 'message' => 'លោកអ្នកបានទទួលសៀវភៅ "' . $book->title . '" រួចរាល់ហើយ! ថ្ងៃត្រូវសងគឺ ' . $dueFormatted . '។',
                 'action_url' => route('borrows.index'),
                 'is_read' => false,
@@ -754,7 +755,7 @@ class BorrowController extends Controller
                 'reservation_id' => $reservation->id,
                 'type' => 'book_issued_admin',
                 'recipient_role' => 'admin',
-                'title' => '✅ ទទួលរួចហើយ (Book Handed Over)',
+                'title' => 'ទទួលរួចហើយ (Book Handed Over)',
                 'message' => 'សមាជិក ' . $patron->name . ' បានមកទទួលសៀវភៅ "' . $book->title . '" រួចរាល់ហើយ! ថ្ងៃត្រូវសងគឺ ' . $dueFormatted . '។',
                 'action_url' => route('borrows.index'),
                 'is_read' => false,
@@ -791,7 +792,7 @@ class BorrowController extends Controller
                 $reservation->book->increment('available_copies');
             }
 
-            // 🔔 Create Notification for Admin & Manager (លូតមកប្រាប់ Admin and Manager ថាបោះបង់ហើយ)
+            // Create Notification for Admin & Manager (លូតមកប្រាប់ Admin and Manager ថាបោះបង់ហើយ)
             $bookTitle = $reservation->book?->title ?? __('Book');
             $patron = $reservation->user ?? $user;
             $patronName = $patron ? $patron->name : __('Member');
@@ -803,7 +804,7 @@ class BorrowController extends Controller
                 'reservation_id' => $reservation->id,
                 'type' => 'reservation_cancelled',
                 'recipient_role' => 'admin',
-                'title' => '❌ សមាជិកបានបោះបង់ការកក់សៀវភៅ (Reservation Cancelled)',
+                'title' => 'សមាជិកបានបោះបង់ការកក់សៀវភៅ (Reservation Cancelled)',
                 'message' => 'សមាជិក ' . $patronName . $patronCard . ' បានសម្រេចបោះបង់ការកក់សៀវភៅ "' . $bookTitle . '" (កូដកក់៖ ' . $reservation->reservation_code . ')។ ចំនួនសៀវភៅក្នុងស្តុកត្រូវបានដាក់ត្រឡប់មកវិញដោយស្វ័យប្រវត្តិ។',
                 'action_url' => route('reservations.index', ['status' => 'Cancelled']),
                 'is_read' => false,
@@ -925,7 +926,7 @@ class BorrowController extends Controller
                     'reservation_id' => $reservation->id,
                     'type' => 'reservation_force_cancelled',
                     'recipient_role' => 'user',
-                    'title' => '⚠️ ការកក់ត្រូវបានលុបចោលពិសេស (Reservation Force Cancelled)',
+                    'title' => 'ការកក់ត្រូវបានលុបចោលពិសេស (Reservation Force Cancelled)',
                     'message' => 'ប្រធានគ្រប់គ្រងបានសម្រេចលុបចោលការកក់សៀវភៅ "' . ($reservation->book?->title ?? 'Book') . '" របស់អ្នក ដោយសារមូលហេតុ៖ ' . $reason . '។ សូមអភ័យទោសចំពោះការរអាក់រអួល!',
                     'action_url' => route('reservations.index'),
                     'is_read' => false,

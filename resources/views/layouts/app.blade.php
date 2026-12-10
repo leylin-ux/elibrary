@@ -75,8 +75,6 @@
                         </span>
                         @if($layoutUser?->isSuperAdmin())
                             <span class="text-xs text-blue-200 block font-normal">{{ __('Super Administrator') }}</span>
-                        @elseif($layoutUser?->isManager())
-                            <span class="text-xs text-blue-200 block font-normal">{{ __('Library Manager (ប្រធានបណ្ណាល័យ)') }}</span>
                         @endif
                     </div>
                 </a>
@@ -181,13 +179,30 @@
 
                     <!-- Student / Member: Catalog & Read PDF -->
                     <a href="{{ route('books.index') }}" 
-                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm transition-all {{ request()->routeIs('books.*') ? 'bg-[#10B981] text-white shadow-lg shadow-emerald-600/30 font-semibold' : 'text-blue-100 hover:bg-blue-800/50 hover:text-white' }}">
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm transition-all {{ request()->routeIs('books.index') || request()->routeIs('books.show') || request()->routeIs('books.bundles*') ? 'bg-[#10B981] text-white shadow-lg shadow-emerald-600/30 font-semibold' : 'text-blue-100 hover:bg-blue-800/50 hover:text-white' }}">
                         <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
                         </svg>
                         <span>{{ __('Browse Library Catalog & E-Books') }}</span>
                     </a>
 
+                    <!-- Student / Member: Saved Books -->
+                    <a href="{{ route('books.saved') }}" 
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm transition-all {{ request()->routeIs('books.saved') ? 'bg-[#10B981] text-white shadow-lg shadow-emerald-600/30 font-semibold' : 'text-blue-100 hover:bg-blue-800/50 hover:text-white' }}">
+                        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+                        </svg>
+                        <span>{{ __('Saved Books') }}</span>
+                    </a>
+
+                    <!-- Student / Member: Reading History -->
+                    <a href="{{ route('books.history') }}" 
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm transition-all {{ request()->routeIs('books.history') ? 'bg-[#10B981] text-white shadow-lg shadow-emerald-600/30 font-semibold' : 'text-blue-100 hover:bg-blue-800/50 hover:text-white' }}">
+                        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span>{{ __('Reading History') }}</span>
+                    </a>
 
                     <!-- Student / Member: My Active Loans & History -->
                     <a href="{{ route('borrows.index') }}" 
@@ -195,7 +210,7 @@
                         <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
                         </svg>
-                        <span>{{ __('My Loans & History') }}</span>
+                        <span>{{ __('My Loans') }}</span>
                     </a>
 
                     <!-- Student / Member: My Reservations -->
@@ -231,11 +246,9 @@
                             <h4 class="text-sm font-semibold text-white truncate">{{ $layoutUser?->name ?? __('Administrator') }}</h4>
                             <span class="text-xs text-blue-300 capitalize flex items-center gap-1">
                                 @if($layoutUser?->isSuperAdmin())
-                                    <span>👑</span> {{ __('Super Admin') }}
-                                @elseif($layoutUser?->isManager())
-                                    <span>👔</span> {{ __('ប្រធានគ្រប់គ្រង (Manager)') }}
+                                    <x-icon name="crown" class="w-3.5 h-3.5 text-amber-300 shrink-0" /> {{ __('Super Admin') }}
                                 @else
-                                    <span>🎓</span> {{ __($layoutUser?->member_type ?? 'Member') }} &bull; <span class="font-mono text-[10px] text-emerald-300 font-bold">{{ $layoutUser?->card_id ?? 'STU-ID' }}</span>
+                                    <x-icon name="academic-cap" class="w-3.5 h-3.5 text-blue-200 shrink-0" /> {{ __($layoutUser?->member_type ?? 'Member') }} &bull; <span class="font-mono text-[10px] text-emerald-300 font-bold">{{ $layoutUser?->card_id ?? 'STU-ID' }}</span>
                                 @endif
                             </span>
                         </div>
@@ -405,15 +418,15 @@
                 <!-- Right topbar actions -->
                 <div class="flex items-center gap-2 sm:gap-3">
 
-                    <!-- Language Switcher (🇰🇭 ខ្មែរ / 🇬🇧 English) -->
+                    <!-- Language Switcher -->
                     <div class="relative" x-data="{ langOpen: false }">
                         <button @click="langOpen = !langOpen" 
                                 class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-semibold transition-colors">
                             @if(app()->getLocale() === 'km')
-                                <span class="text-sm">🇰🇭</span>
+                                <x-icon name="flag-km" class="w-4 h-3.5 rounded-[2px] shrink-0" />
                                 <span>ខ្មែរ</span>
                             @else
-                                <span class="text-sm">🇬🇧</span>
+                                <x-icon name="flag-en" class="w-4 h-3.5 rounded-[2px] shrink-0" />
                                 <span>English</span>
                             @endif
                             <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
@@ -426,7 +439,7 @@
                             <a href="{{ route('lang.switch', 'km') }}" 
                                class="flex items-center justify-between px-3.5 py-2 text-xs font-medium hover:bg-slate-50 transition-colors {{ app()->getLocale() === 'km' ? 'text-[#6366F1] font-bold bg-indigo-50/50' : 'text-slate-700' }}">
                                 <span class="flex items-center gap-2">
-                                    <span class="text-base">🇰🇭</span> ភាសាខ្មែរ
+                                    <x-icon name="flag-km" class="w-4 h-3.5 rounded-[2px] shrink-0" /> ភាសាខ្មែរ
                                 </span>
                                 @if(app()->getLocale() === 'km')
                                     <svg class="w-4 h-4 text-[#6366F1]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
@@ -435,7 +448,7 @@
                             <a href="{{ route('lang.switch', 'en') }}" 
                                class="flex items-center justify-between px-3.5 py-2 text-xs font-medium hover:bg-slate-50 transition-colors {{ app()->getLocale() === 'en' ? 'text-[#6366F1] font-bold bg-indigo-50/50' : 'text-slate-700' }}">
                                 <span class="flex items-center gap-2">
-                                    <span class="text-base">🇬🇧</span> English
+                                    <x-icon name="flag-en" class="w-4 h-3.5 rounded-[2px] shrink-0" /> English
                                 </span>
                                 @if(app()->getLocale() === 'en')
                                     <svg class="w-4 h-4 text-[#6366F1]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
@@ -507,17 +520,17 @@
                                                 <button type="submit" class="w-full text-left p-3.5 flex gap-3 cursor-pointer">
                                                     <div class="w-8 h-8 rounded-xl {{ in_array($notif->type, ['book_issued', 'book_issued_admin', 'reservation_approved']) ? 'bg-emerald-100 text-emerald-600' : ($notif->type === 'reservation_cancelled' ? 'bg-rose-100 text-rose-600' : (!$notif->is_read ? 'bg-amber-100 text-amber-600' : 'bg-slate-100 text-slate-500')) }} flex items-center justify-center shrink-0 text-sm">
                                                         @if($notif->type === 'reservation_cancelled')
-                                                            ❌
+                                                            <x-icon name="x-circle" class="w-4 h-4" />
                                                         @elseif($notif->type === 'reservation_request')
-                                                            📥
+                                                            <x-icon name="download" class="w-4 h-4" />
                                                         @elseif($notif->type === 'reservation_approved')
-                                                            🎉
+                                                            <x-icon name="sparkles" class="w-4 h-4" />
                                                         @elseif($notif->type === 'book_issued')
-                                                            📖
+                                                            <x-icon name="book-open" class="w-4 h-4" />
                                                         @elseif($notif->type === 'book_issued_admin')
-                                                            ✅
+                                                            <x-icon name="check-circle" class="w-4 h-4" />
                                                         @else
-                                                            🔔
+                                                            <x-icon name="bell" class="w-4 h-4" />
                                                         @endif
                                                     </div>
                                                     <div class="flex-1 min-w-0 pr-6">
@@ -925,8 +938,13 @@
                      x-transition:leave-end="opacity-0 translate-y-3 scale-95"
                      class="pointer-events-auto w-84 sm:w-96 p-4 rounded-3xl bg-white border border-rose-200 shadow-2xl ring-4 ring-rose-500/10 flex items-start gap-3.5">
                     
-                    <div class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 text-lg shadow-xs">
-                        <span x-text="item.type === 'reservation_cancelled' ? '❌' : '🔔'"></span>
+                    <div class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 shadow-xs">
+                        <template x-if="item.type === 'reservation_cancelled'">
+                            <x-icon name="x-circle" class="w-5 h-5" />
+                        </template>
+                        <template x-if="item.type !== 'reservation_cancelled'">
+                            <x-icon name="bell" class="w-5 h-5" />
+                        </template>
                     </div>
 
                     <div class="flex-1 min-w-0">

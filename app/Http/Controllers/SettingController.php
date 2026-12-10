@@ -29,7 +29,6 @@ class SettingController extends Controller
         $roleCounts = [
             'total' => 0,
             'admin' => 0,
-            'librarian' => 0,
             'member' => 0,
             'suspended' => 0,
         ];
@@ -84,13 +83,12 @@ class SettingController extends Controller
             $roleCounts = [
                 'total' => (clone $activeDirectoryUsers)->count(),
                 'admin' => User::where('role', 'admin')->count(),
-                'manager' => User::where('role', 'manager')->count(),
                 'member' => (clone $activeDirectoryUsers)->where('role', 'member')->count(),
                 'suspended' => (clone $activeDirectoryUsers)->where('status', 'Suspended')->count(),
                 'pending_login' => User::whereNull('last_login_at')->where('role', 'member')->count(),
             ];
 
-            // RBAC Permissions Matrix mapping (3 Official Roles: Super Admin, Manager, Member)
+            // RBAC Permissions Matrix mapping (2 Official Roles: Super Admin, Member)
             $permissionsMatrix = [
                 [
                     'module' => 'Catalog & Book Management',
@@ -98,7 +96,6 @@ class SettingController extends Controller
                     'description' => 'Add new books, edit shelf locations, upload PDF documents, and update inventory counts.',
                     'description_km' => 'បញ្ចូលសៀវភៅថ្មី កែសម្រួលទីតាំងទូ បញ្ចូលឯកសារ PDF និងគ្រប់គ្រងស្តុក។',
                     'admin' => true,
-                    'manager' => true,
                     'member' => false,
                 ],
                 [
@@ -107,7 +104,6 @@ class SettingController extends Controller
                     'description' => 'Permanently delete worn out, damaged, or lost books from the system catalog.',
                     'description_km' => 'សម្រេចលុបសៀវភៅចាស់ទ្រុឌទ្រោម ឬបាត់បង់អចិន្ត្រៃយ៍ចេញពីប្រព័ន្ធបណ្ណាល័យ។',
                     'admin' => true,
-                    'manager' => true,
                     'member' => false,
                 ],
                 [
@@ -116,7 +112,6 @@ class SettingController extends Controller
                     'description' => 'Issue physical book loans, inspect book condition upon return, and track due dates.',
                     'description_km' => 'កត់ត្រាការឱ្យខ្ចីសៀវភៅ ទទួលសៀវភៅសង និងពិនិត្យស្ថានភាពសៀវភៅ។',
                     'admin' => true,
-                    'manager' => true,
                     'member' => false,
                 ],
                 [
@@ -125,7 +120,6 @@ class SettingController extends Controller
                     'description' => 'Exempt fines for exceptional cases (medical excuse, official school errand) with audit log.',
                     'description_km' => 'ចុចលើកលែងប្រាក់ពិន័យចំពោះករណីពិសេស (មានលិខិតបញ្ជាក់ជំងឺ ឬធុរៈសាលា) ជាមួយកំណត់ហេតុ។',
                     'admin' => true,
-                    'manager' => true,
                     'member' => false,
                 ],
                 [
@@ -134,7 +128,6 @@ class SettingController extends Controller
                     'description' => 'Approve hold requests, set pickup deadlines, or force cancel reservations for urgent needs.',
                     'description_km' => 'អនុម័តសំណើកក់សៀវភៅ កំណត់ម៉ោងយក ឬបដិសេធ/លុបចោលការកក់ពេលមានធុរៈបន្ទាន់។',
                     'admin' => true,
-                    'manager' => true,
                     'member' => 'Reserve Only',
                 ],
                 [
@@ -143,7 +136,6 @@ class SettingController extends Controller
                     'description' => 'Inspect borrowing history, suspend or reactivate patrons who violate library rules.',
                     'description_km' => 'ពិនិត្យប្រវត្តិខ្ចី និងផ្អាកគណនី (Suspend/Block) សមាជិកដែលប្រព្រឹត្តខុសបទបញ្ជា។',
                     'admin' => true,
-                    'manager' => true,
                     'member' => false,
                 ],
                 [
@@ -152,7 +144,6 @@ class SettingController extends Controller
                     'description' => 'Top books, most active patrons, monthly fines & waivers, overdue/lost books export.',
                     'description_km' => 'របាយការណ៍សៀវភៅអានច្រើន, សមាជិកសកម្ម, ប្រាក់ពិន័យប្រចាំខែ, សៀវភៅបាត់បង់ និង Export។',
                     'admin' => true,
-                    'manager' => true,
                     'member' => false,
                 ],
                 [
@@ -161,16 +152,14 @@ class SettingController extends Controller
                     'description' => 'Configure max loan days, fine rate per day (KHR/USD), and concurrent book limits.',
                     'description_km' => 'កំណត់ចំនួនថ្ងៃខ្ចីអតិបរមា, អត្រាប្រាក់ពិន័យ ៛/ថ្ងៃ, និងកូតាចំនួនសៀវភៅដែលអាចខ្ចី។',
                     'admin' => true,
-                    'manager' => true,
                     'member' => false,
                 ],
                 [
                     'module' => 'Super Administrator Account Protection',
                     'module_km' => 'ការការពារគណនី Super Admin',
-                    'description' => 'Super Admin account is permanently protected and cannot be deleted or demoted by Manager.',
-                    'description_km' => 'គណនី Super Admin ត្រូវបានការពារជាដាច់ខាត មិនអាចលុប ឬទម្លាក់តំណែងដោយ Manager ឡើយ។',
+                    'description' => 'Super Admin account is permanently protected and cannot be deleted.',
+                    'description_km' => 'គណនី Super Admin ត្រូវបានការពារជាដាច់ខាត មិនអាចលុបបានឡើយ។',
                     'admin' => true,
-                    'manager' => 'Protected 🔒',
                     'member' => false,
                 ],
             ];
@@ -239,18 +228,17 @@ class SettingController extends Controller
         $currentUser = Auth::user();
 
         $validated = $request->validate([
-            'role' => 'required|in:admin,manager,member',
+            'role' => 'required|in:admin,member',
             'status' => 'required|in:Active,Temporary,Suspended',
             'member_type' => 'nullable|string|max:50',
             'card_id' => 'nullable|string|max:50|unique:users,card_id,' . $user->id,
         ]);
 
-        // SUPER ADMIN PROTECTION: Manager cannot modify Super Admin profile
+        // SUPER ADMIN PROTECTION
         if ($user->role === 'admin' && (!$currentUser || !$currentUser->isSuperAdmin())) {
             return back()->with('error', __('មានតែ Super Administrator ទើបមានសិទ្ធិកែប្រែគណនី Super Admin បាន!'));
         }
 
-        // SUPER ADMIN PROTECTION: Manager cannot promote anyone to Super Admin
         if ($validated['role'] === 'admin' && (!$currentUser || !$currentUser->isSuperAdmin())) {
             return back()->with('error', __('មានតែ Super Administrator ទើបមានសិទ្ធិតម្លើងតួនាទីជា Super Admin!'));
         }
@@ -277,7 +265,7 @@ class SettingController extends Controller
     }
 
     /**
-     * 2. Create a new User Account (Super Admin, Manager, Member)
+     * 2. Create a new User Account (Super Admin, Member)
      */
     public function createUser(Request $request)
     {
@@ -287,32 +275,25 @@ class SettingController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email|max:255',
             'password' => 'required|string|min:6',
-            'role' => 'required|in:admin,manager,member',
+            'role' => 'required|in:admin,member',
             'member_type' => 'nullable|string|max:50',
             'card_id' => 'nullable|string|unique:users,card_id|max:50',
             'phone' => 'nullable|string|max:50',
             'status' => 'required|in:Active,Temporary,Suspended',
         ]);
 
-        // SUPER ADMIN PROTECTION: Manager cannot create a Super Admin
+        // SUPER ADMIN PROTECTION
         if ($validated['role'] === 'admin' && (!$currentUser || !$currentUser->isSuperAdmin())) {
             return back()->with('error', __('មានតែ Super Administrator ទើបមានសិទ្ធិបង្កើតគណនី Super Admin ថ្មីបាន!'));
         }
 
         if (empty($validated['member_type'])) {
-            $validated['member_type'] = match ($validated['role']) {
-                'admin', 'manager' => 'Staff',
-                default => 'Student',
-            };
+            $validated['member_type'] = $validated['role'] === 'admin' ? 'Staff' : 'Student';
         }
 
         // Auto-generate card ID if not supplied
         if (empty($validated['card_id'])) {
-            $prefix = match ($validated['role']) {
-                'admin' => 'ADM',
-                'manager' => 'MGR',
-                default => 'STU',
-            };
+            $prefix = $validated['role'] === 'admin' ? 'ADM' : 'STU';
             $validated['card_id'] = $prefix . '-' . date('Y') . '-' . str_pad((string) (User::max('id') + 1), 3, '0', STR_PAD_LEFT);
         }
 

@@ -79,7 +79,7 @@
                         <!-- Bundle Pill Badge on top left -->
                         <div class="absolute top-2 left-2 z-20">
                             <span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-[#1E3A8A]/90 backdrop-blur-xs text-white shadow-xs">
-                                📚 {{ __('បណ្តុំ') }}
+                                <span class="inline-flex items-center gap-1"><x-icon name="book" class="w-3.5 h-3.5" /> {{ __('បណ្តុំ') }}</span>
                             </span>
                         </div>
 

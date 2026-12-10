@@ -50,7 +50,10 @@ class MemberController extends Controller
 
         if ($request->filled('fine_status')) {
             if ($request->fine_status === 'unpaid') {
-                $query->whereHas('borrows', fn($q) => $q->where('fine_paid', false)->where('fine_waived', false)->where('fine_amount', '>', 0));
+                $query->whereHas('borrows', fn($q) => $q->where('fine_waived', false)->where(function ($sq) {
+                    $sq->where(fn($w) => $w->where('fine_paid', false)->where('fine_amount', '>', 0))
+                       ->orWhere(fn($w) => $w->whereNull('return_date')->where('due_date', '<', \Carbon\Carbon::today()));
+                }));
             } elseif ($request->fine_status === 'paid') {
                 $query->whereHas('borrows', fn($q) => $q->where('fine_paid', true)->where('fine_amount', '>', 0));
             }
@@ -70,7 +73,10 @@ class MemberController extends Controller
             'students' => User::where('member_type', 'Student')->count(),
             'teachers' => User::where('member_type', 'Teacher')->count(),
             'general' => User::where('member_type', 'General')->count(),
-            'with_unpaid_fines' => User::whereHas('borrows', fn($q) => $q->where('fine_paid', false)->where('fine_waived', false)->where('fine_amount', '>', 0))->count(),
+            'with_unpaid_fines' => User::whereHas('borrows', fn($q) => $q->where('fine_waived', false)->where(function ($sq) {
+                $sq->where(fn($w) => $w->where('fine_paid', false)->where('fine_amount', '>', 0))
+                   ->orWhere(fn($w) => $w->whereNull('return_date')->where('due_date', '<', \Carbon\Carbon::today()));
+            }))->count(),
             'temporary' => User::where('status', 'Temporary')->count(),
             'suspended' => User::where('status', 'Suspended')->count(),
             'active_loans' => User::whereHas('borrows', fn($q) => $q->whereIn('status', ['Borrowed', 'Overdue']))->count(),
@@ -103,19 +109,23 @@ class MemberController extends Controller
 
         $availableBooks = Book::where('available_copies', '>', 0)->orderBy('title')->get();
 
-        // Fines & Penalties History (Late returns & Lost book fees)
+        // Fines & Penalties History (Late returns, active overdue & Lost book fees)
         $finesHistory = $member->borrows()
             ->where(function ($q) {
                 $q->where('fine_amount', '>', 0)
                   ->orWhere('status', 'Lost')
-                  ->orWhere('book_condition', 'Lost');
+                  ->orWhere('book_condition', 'Lost')
+                  ->orWhere(function ($sq) {
+                      $sq->whereNull('return_date')
+                         ->where('due_date', '<', \Carbon\Carbon::today());
+                  });
             })
             ->latest('updated_at')
             ->with('book')
             ->get();
 
         $totalUnpaidFines = $member->unpaidFinesTotal();
-        $totalPaidFines = (float) $member->borrows()->where('fine_paid', true)->where('fine_waived', false)->sum('fine_amount');
+        $totalPaidFines = (float) $member->borrows()->where('fine_paid', true)->where('fine_waived', false)->where('fine_amount', '>', 0)->sum('fine_amount');
         $totalWaivedFines = (float) $member->borrows()->where('fine_waived', true)->sum('fine_amount');
 
         return view('members.show', compact('member', 'availableBooks', 'finesHistory', 'totalUnpaidFines', 'totalPaidFines', 'totalWaivedFines'));

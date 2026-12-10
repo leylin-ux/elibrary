@@ -27,6 +27,7 @@
           forgotModalOpen: false,
           forgotStep: 1,
           forgotEmail: '',
+          forgotOtp: '',
           forgotLoading: false,
           forgotError: '',
           forgotSuccessMsg: '',
@@ -35,6 +36,7 @@
           openForgotModal() {
               const currentEmail = document.getElementById('email')?.value || '';
               this.forgotEmail = currentEmail;
+              this.forgotOtp = '';
               this.forgotStep = 1;
               this.forgotError = '';
               this.forgotSuccessMsg = '';
@@ -67,13 +69,16 @@
                       this.forgotError = data.message || '{{ app()->getLocale() === 'km' ? 'រកមិនឃើញអ៊ីមែលនេះក្នុងប្រព័ន្ធទេ' : 'Email not found in system' }}';
                   }
               } catch (e) {
-                  this.forgotSuccessMsg = '{{ app()->getLocale() === 'km' ? 'តំណភ្ជាប់កំណត់ឡើងវិញត្រូវបានផ្ញើ!' : 'Password reset link sent!' }}';
-                  this.forgotStep = 2;
+                  this.forgotError = '{{ app()->getLocale() === 'km' ? 'មានបញ្ហាក្នុងការតភ្ជាប់ទៅម៉ាស៊ីនមេ។ សូមព្យាយាមម្ដងទៀត។' : 'Network error. Please try again.' }}';
               } finally {
                   this.forgotLoading = false;
               }
           },
           async submitPasswordReset() {
+              if (!this.forgotOtp || this.forgotOtp.trim().length !== 6) {
+                  this.forgotError = '{{ app()->getLocale() === 'km' ? 'សូមបញ្ចូលលេខកូដផ្ទៀងផ្ទាត់ ៦ ខ្ទង់ពីអ៊ីមែលរបស់អ្នក' : 'Please enter the 6-digit verification code from your email' }}';
+                  return;
+              }
               if (!this.newPassword || this.newPassword.length < 6) {
                   this.forgotError = '{{ app()->getLocale() === 'km' ? 'ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច ៦ តួអក្សរ' : 'Password must be at least 6 characters' }}';
                   return;
@@ -94,6 +99,7 @@
                       },
                       body: JSON.stringify({ 
                           email: this.forgotEmail,
+                          otp: this.forgotOtp.trim(),
                           password: this.newPassword,
                           password_confirmation: this.newPasswordConfirm
                       })
@@ -102,10 +108,10 @@
                   if (res.ok && data.success) {
                       this.forgotStep = 3;
                   } else {
-                      this.forgotError = data.message || '{{ app()->getLocale() === 'km' ? 'មានបញ្ហាក្នុងការកំណត់ពាក្យសម្ងាត់' : 'Error updating password' }}';
+                      this.forgotError = data.message || '{{ app()->getLocale() === 'km' ? 'លេខកូដមិនត្រឹមត្រូវ ឬមានបញ្ហាក្នុងការកំណត់ពាក្យសម្ងាត់' : 'Invalid code or error updating password' }}';
                   }
               } catch (e) {
-                  this.forgotStep = 3;
+                  this.forgotError = '{{ app()->getLocale() === 'km' ? 'មានបញ្ហាក្នុងការតភ្ជាប់ទៅម៉ាស៊ីនមេ។ សូមព្យាយាមម្ដងទៀត។' : 'Network error. Please try again.' }}';
               } finally {
                   this.forgotLoading = false;
               }
@@ -151,10 +157,10 @@
             <button @click="langOpen = !langOpen" 
                     class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-semibold shadow-lg transition-all">
                 @if(app()->getLocale() === 'km')
-                    <span class="text-sm">🇰🇭</span>
+                    <x-icon name="flag-km" class="w-4 h-3.5 rounded-[2px] shrink-0" />
                     <span>ខ្មែរ</span>
                 @else
-                    <span class="text-sm">🇬🇧</span>
+                    <x-icon name="flag-en" class="w-4 h-3.5 rounded-[2px] shrink-0" />
                     <span>English</span>
                 @endif
                 <svg class="w-3.5 h-3.5 text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
@@ -167,7 +173,7 @@
                 <a href="{{ route('lang.switch', 'km') }}" 
                    class="flex items-center justify-between px-3.5 py-2 text-xs font-medium hover:bg-slate-50 transition-colors {{ app()->getLocale() === 'km' ? 'text-[#6366F1] font-bold bg-indigo-50/50' : 'text-slate-700' }}">
                     <span class="flex items-center gap-2">
-                        <span class="text-base">🇰🇭</span> ភាសាខ្មែរ
+                        <x-icon name="flag-km" class="w-4 h-3.5 rounded-[2px] shrink-0" /> ភាសាខ្មែរ
                     </span>
                     @if(app()->getLocale() === 'km')
                         <svg class="w-4 h-4 text-[#6366F1]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
@@ -176,7 +182,7 @@
                 <a href="{{ route('lang.switch', 'en') }}" 
                    class="flex items-center justify-between px-3.5 py-2 text-xs font-medium hover:bg-slate-50 transition-colors {{ app()->getLocale() === 'en' ? 'text-[#6366F1] font-bold bg-indigo-50/50' : 'text-slate-700' }}">
                     <span class="flex items-center gap-2">
-                        <span class="text-base">🇬🇧</span> English
+                        <x-icon name="flag-en" class="w-4 h-3.5 rounded-[2px] shrink-0" /> English
                     </span>
                     @if(app()->getLocale() === 'en')
                         <svg class="w-4 h-4 text-[#6366F1]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
@@ -505,7 +511,7 @@
             <!-- Section Title & Eyebrow Header -->
             <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 text-xs font-bold mb-4 shadow-2xs">
-                    <span class="text-sm">⭐</span>
+                    <x-icon name="star" class="w-3.5 h-3.5 text-amber-500 shrink-0" />
                     <span>{{ __('ណែនាំជាងគេប្រចាំខែ • TOP RECOMMENDED THIS MONTH') }}</span>
                 </div>
                 
@@ -520,28 +526,36 @@
                 <!-- Value Highlights Grid -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-8 max-w-2xl mx-auto text-left">
                     <div class="p-3 rounded-2xl bg-white border border-slate-200/80 shadow-xs flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-black text-sm shrink-0">⭐</div>
+                        <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-black text-sm shrink-0">
+                            <x-icon name="star" class="w-4.5 h-4.5" />
+                        </div>
                         <div>
                             <div class="text-xs font-black text-slate-900">៤.៩ / ៥</div>
                             <div class="text-[10px] text-slate-400 font-semibold uppercase">{{ __('ពិន្ទុពេញចិត្ត') }}</div>
                         </div>
                     </div>
                     <div class="p-3 rounded-2xl bg-white border border-slate-200/80 shadow-xs flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-xl bg-blue-50 text-[#1E3A8A] flex items-center justify-center font-black text-sm shrink-0">📚</div>
+                        <div class="w-9 h-9 rounded-xl bg-blue-50 text-[#1E3A8A] flex items-center justify-center font-black text-sm shrink-0">
+                            <x-icon name="books" class="w-4.5 h-4.5" />
+                        </div>
                         <div>
                             <div class="text-xs font-black text-slate-900">២១+ ក្បាល</div>
                             <div class="text-[10px] text-slate-400 font-semibold uppercase">{{ __('សៀវភៅគុណភាព') }}</div>
                         </div>
                     </div>
                     <div class="p-3 rounded-2xl bg-white border border-slate-200/80 shadow-xs flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-black text-sm shrink-0">👥</div>
+                        <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-black text-sm shrink-0">
+                            <x-icon name="users" class="w-4.5 h-4.5" />
+                        </div>
                         <div>
                             <div class="text-xs font-black text-slate-900">៥០០+ នាក់</div>
                             <div class="text-[10px] text-slate-400 font-semibold uppercase">{{ __('សមាជិកសកម្ម') }}</div>
                         </div>
                     </div>
                     <div class="p-3 rounded-2xl bg-white border border-slate-200/80 shadow-xs flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-xl bg-indigo-50 text-[#6366F1] flex items-center justify-center font-black text-sm shrink-0">⚡</div>
+                        <div class="w-9 h-9 rounded-xl bg-indigo-50 text-[#6366F1] flex items-center justify-center font-black text-sm shrink-0">
+                            <x-icon name="bolt" class="w-4.5 h-4.5" />
+                        </div>
                         <div>
                             <div class="text-xs font-black text-slate-900">១០០% ឥតគិតថ្លៃ</div>
                             <div class="text-[10px] text-slate-400 font-semibold uppercase">{{ __('អានតាមអនឡាញ') }}</div>
@@ -561,21 +575,21 @@
                             @click="categoryFilter = 'curriculum'"
                             :class="categoryFilter === 'curriculum' ? 'bg-[#1E3A8A] text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'"
                             class="px-4 py-2 rounded-xl transition-all flex items-center gap-1.5">
-                        <span>🇰🇭</span>
+                        <x-icon name="academic-cap" class="w-4 h-4 shrink-0" />
                         <span>{{ __('សៀវភៅសិក្សា & វិញ្ញាសា') }}</span>
                     </button>
                     <button type="button" 
                             @click="categoryFilter = 'science'"
                             :class="categoryFilter === 'science' ? 'bg-[#1E3A8A] text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'"
                             class="px-4 py-2 rounded-xl transition-all flex items-center gap-1.5">
-                        <span>🔬</span>
+                        <x-icon name="beaker" class="w-4 h-4 shrink-0" />
                         <span>{{ __('វិទ្យាសាស្ត្រ & គណិតវិទ្យា') }}</span>
                     </button>
                     <button type="button" 
                             @click="categoryFilter = 'general'"
                             :class="categoryFilter === 'general' ? 'bg-[#1E3A8A] text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'"
                             class="px-4 py-2 rounded-xl transition-all flex items-center gap-1.5">
-                        <span>💡</span>
+                        <x-icon name="lightbulb" class="w-4 h-4 shrink-0" />
                         <span>{{ __('ចំណេះដឹង & ភាពជាអ្នកដឹកនាំ') }}</span>
                     </button>
                 </div>
@@ -618,7 +632,7 @@
                                 <!-- Popular Rank Badge -->
                                 <div class="absolute top-3 right-3 z-10">
                                     <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-black shadow-md {{ $rank <= 3 ? 'bg-amber-400 text-slate-950 ring-2 ring-white/70' : 'bg-slate-900/80 text-white backdrop-blur-xs' }}">
-                                        @if($rank <= 3) 🔥 #{{ $rank }} @else ★ #{{ $rank }} @endif
+                                        @if($rank <= 3) <x-icon name="fire" class="w-3 h-3 text-rose-600" /> #{{ $rank }} @else <x-icon name="star" class="w-3 h-3 text-amber-400" /> #{{ $rank }} @endif
                                     </span>
                                 </div>
 
@@ -642,8 +656,10 @@
 
                             <!-- Star Rating (ផ្កាយ Rating) -->
                             <div class="flex items-center justify-between gap-2 mb-2">
-                                <div class="flex items-center gap-1 text-amber-400 text-xs">
-                                    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                                <div class="flex items-center gap-0.5 text-amber-400">
+                                    @for($i = 0; $i < 5; $i++)
+                                        <x-icon name="star" class="w-3.5 h-3.5" />
+                                    @endfor
                                     <span class="font-bold text-slate-800 ml-1 text-xs">{{ $ratingScore }}</span>
                                 </div>
                                 <span class="text-[11px] text-slate-400 font-medium">({{ $readersCount }}+ {{ __('អាន') }})</span>
@@ -706,7 +722,7 @@
                 <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
                     <div class="max-w-2xl space-y-3">
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-amber-300 text-xs font-bold border border-white/15">
-                            <span>✨</span>
+                            <x-icon name="sparkles" class="w-3.5 h-3.5 shrink-0" />
                             <span>{{ __('បណ្ណាល័យឌីជីថលកម្រិតស្តង់ដារជាតិ') }}</span>
                         </div>
                         <h3 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight">
@@ -721,13 +737,13 @@
                         <button type="button" 
                                 @click="registerModalOpen = true; registerStep = 1"
                                 class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-[#10B981] hover:bg-emerald-600 active:scale-95 text-white font-bold text-sm shadow-lg shadow-emerald-950/30 transition-all flex items-center justify-center gap-2">
-                            <span>🎓</span>
+                            <x-icon name="academic-cap" class="w-4.5 h-4.5 shrink-0" />
                             <span>{{ __('ចុះឈ្មោះជាសមាជិកឥឡូវនេះ') }}</span>
                         </button>
                         <button type="button" 
                                 @click="window.scrollTo({ top: 0, behavior: 'smooth' })"
                                 class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-95 text-white font-bold text-sm backdrop-blur-xs border border-white/20 transition-all flex items-center justify-center gap-2">
-                            <span>👑</span>
+                            <x-icon name="user" class="w-4.5 h-4.5 shrink-0" />
                             <span>{{ __('ចូលគណនី (Sign In)') }} &uarr;</span>
                         </button>
                     </div>
@@ -812,7 +828,8 @@
                         <!-- Details -->
                         <div class="flex-1 min-w-0">
                             <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 text-[11px] font-bold border border-amber-200/60 mb-2">
-                                <span>⭐ ណែនាំប្រចាំខែ</span>
+                                <x-icon name="star" class="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                                <span>ណែនាំប្រចាំខែ</span>
                                 <span class="text-slate-400">•</span>
                                 <span x-text="previewBook.rating + ' / 5.0'"></span>
                             </div>
@@ -968,7 +985,7 @@
                     </h3>
                     <p class="text-xs text-slate-500 mt-1 leading-relaxed max-w-xs mx-auto">
                         <span class="text-emerald-700 font-semibold" x-text="forgotSuccessMsg"></span>
-                        <span class="block mt-1">{{ app()->getLocale() === 'km' ? 'សូមបង្កើតពាក្យសម្ងាត់ថ្មីសម្រាប់គណនីរបស់អ្នក។' : 'Please choose a new secure password for your account.' }}</span>
+                        <span class="block mt-1">{{ app()->getLocale() === 'km' ? 'សូមពិនិត្យអ៊ីមែលរបស់អ្នក ដើម្បីយកលេខកូដ ៦ ខ្ទង់មកបំពេញខាងក្រោម (ឬចុចលីងក្នុងអ៊ីមែល)។' : 'Check your inbox for the 6-digit code and enter it below (or click the reset link in the email).' }}</span>
                     </p>
                 </div>
 
@@ -979,6 +996,23 @@
                 </div>
 
                 <form @submit.prevent="submitPasswordReset()" class="space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+                                {{ app()->getLocale() === 'km' ? 'លេខកូដផ្ទៀងផ្ទាត់ ៦ ខ្ទង់ (OTP)' : '6-Digit Email Code (OTP)' }} <span class="text-red-500">*</span>
+                            </label>
+                            <button type="button" @click="submitForgotRequest()" :disabled="forgotLoading" class="text-[11px] font-bold text-[#1E3A8A] hover:underline">
+                                {{ app()->getLocale() === 'km' ? 'ផ្ញើកូដម្ដងទៀត' : 'Resend code' }}
+                            </button>
+                        </div>
+                        <input type="text" 
+                               x-model="forgotOtp" 
+                               required 
+                               maxlength="6"
+                               inputmode="numeric"
+                               placeholder="000000" 
+                               class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-center font-mono tracking-[0.4em] text-base font-bold focus:border-[#1E3A8A] focus:ring-4 focus:ring-blue-500/15 outline-none transition-all">
+                    </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                             {{ __('New Password') }} <span class="text-red-500">*</span>

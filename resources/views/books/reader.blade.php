@@ -13,7 +13,7 @@
             </a>
             <div>
                 <span class="text-[11px] font-bold uppercase tracking-wider text-[#6366F1]">
-                    📖 {{ __('In-App Reader') }} &bull; {{ $book->category ? __($book->category->name) : __('General') }}
+                    <x-icon name="book-open" class="w-3.5 h-3.5 inline-block mr-1" />{{ __('In-App Reader') }} &bull; {{ $book->category ? __($book->category->name) : __('General') }}
                 </span>
                 <h1 class="text-base sm:text-lg font-bold text-slate-900 line-clamp-1">{{ $book->title }}</h1>
                 <p class="text-xs text-slate-400">{{ $book->author }} ({{ $book->published_year ?? 'N/A' }})</p>
@@ -27,7 +27,7 @@
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                     <span>{{ __('Download Allowed') }}</span>
                 </span>
-                <a href="{{ $pdfUrl }}" target="_blank" download 
+                <a href="{{ route('books.download', $book) }}" 
                    class="px-3 py-1.5 rounded-xl bg-[#1E3A8A] text-white text-xs font-semibold hover:bg-blue-900 shadow-xs flex items-center gap-1">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                     <span>{{ __('Download') }}</span>

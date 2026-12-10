@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Services\PasswordResetService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -122,7 +123,7 @@ class AuthController extends Controller
         return redirect()->route('dashboard')->with('success', __('Account created successfully! Welcome to E-Library.'));
     }
 
-    public function forgotPassword(Request $request)
+    public function forgotPassword(Request $request, PasswordResetService $resetService)
     {
         $request->validate([
             'email' => 'required|email',
@@ -141,9 +142,23 @@ class AuthController extends Controller
             return back()->withErrors(['email' => $msg]);
         }
 
+        try {
+            $resetService->sendResetCodeAndLink($user, app()->getLocale());
+        } catch (\Throwable $e) {
+            report($e);
+            $errMsg = app()->getLocale() === 'km'
+                ? 'មិនអាចផ្ញើអ៊ីមែលបានទេ! សូមពិនិត្យការកំណត់ SMTP / App Password ក្នុងប្រព័ន្ធ។'
+                : 'Could not send reset email. Please check server SMTP configuration.';
+
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json(['success' => false, 'message' => $errMsg], 500);
+            }
+            return back()->withErrors(['email' => $errMsg]);
+        }
+
         $msg = app()->getLocale() === 'km'
-            ? 'យើងបានផ្ញើតំណកំណត់ពាក្យសម្ងាត់ថ្មីទៅកាន់អ៊ីមែល ' . $request->email . ' រួចរាល់ហើយ!'
-            : 'Password reset link has been sent to ' . $request->email . '!';
+            ? 'យើងបានផ្ញើលេខកូដ ៦ ខ្ទង់ និងតំណកំណត់ពាក្យសម្ងាត់ទៅកាន់អ៊ីមែល ' . $request->email . ' រួចរាល់ហើយ!'
+            : 'A 6-digit verification code and reset link have been sent to ' . $request->email . '!';
 
         if ($request->expectsJson() || $request->ajax()) {
             return response()->json(['success' => true, 'message' => $msg]);
@@ -152,10 +167,11 @@ class AuthController extends Controller
         return back()->with('success', $msg);
     }
 
-    public function resetPasswordDirect(Request $request)
+    public function resetPasswordDirect(Request $request, PasswordResetService $resetService)
     {
         $request->validate([
             'email' => 'required|email',
+            'otp' => 'required|string',
             'password' => 'required|string|min:6|confirmed',
         ]);
 
@@ -172,9 +188,14 @@ class AuthController extends Controller
             return back()->withErrors(['email' => $msg]);
         }
 
-        $user->update([
-            'password' => Hash::make($request->password),
-        ]);
+        $result = $resetService->verifyAndReset($user, $request->password, $request->otp);
+        if (!($result['ok'] ?? false)) {
+            $err = app()->getLocale() === 'km' ? $result['error_km'] : $result['error_en'];
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json(['success' => false, 'message' => $err], 422);
+            }
+            return back()->withErrors(['otp' => $err]);
+        }
 
         $msg = app()->getLocale() === 'km'
             ? 'ពាក្យសម្ងាត់របស់អ្នកត្រូវបានកំណត់ឡើងវិញដោយជោគជ័យ!'
@@ -185,6 +206,44 @@ class AuthController extends Controller
         }
 
         return redirect()->route('login')->with('success', $msg);
+    }
+
+    public function showResetPasswordForm(Request $request, string $token)
+    {
+        return view('auth.reset-password', [
+            'token' => $token,
+            'email' => (string) $request->query('email', ''),
+        ]);
+    }
+
+    public function submitResetPassword(Request $request, PasswordResetService $resetService)
+    {
+        $request->validate([
+            'token' => 'required|string',
+            'email' => 'required|email',
+            'password' => 'required|string|min:6|confirmed',
+        ]);
+
+        $user = User::where('email', $request->email)->first();
+        if (!$user) {
+            return back()->withErrors([
+                'email' => app()->getLocale() === 'km' ? 'រកមិនឃើញអ្នកប្រើប្រាស់នេះឡើយ។' : 'User not found.',
+            ]);
+        }
+
+        $result = $resetService->verifyAndReset($user, $request->password, null, $request->token);
+        if (!($result['ok'] ?? false)) {
+            return back()->withErrors([
+                'token' => app()->getLocale() === 'km' ? $result['error_km'] : $result['error_en'],
+            ]);
+        }
+
+        return redirect()->route('login')->with(
+            'success',
+            app()->getLocale() === 'km'
+                ? 'ពាក្យសម្ងាត់ថ្មីត្រូវបានរក្សាទុកដោយជោគជ័យ! សូមចូលប្រើប្រាស់។'
+                : 'Your password has been reset! You can now sign in.'
+        );
     }
 
     private function getGoogleRedirectUri(): string

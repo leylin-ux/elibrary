@@ -31,6 +31,9 @@ class DashboardController extends Controller
                 ->latest()
                 ->get();
                 
+            $savedBooksCount = $user->savedBooks()->count();
+            $readingHistoryCount = $user->readingHistories()->count();
+
             $recentHistory = $user->completedBorrows()
                 ->with('book')
                 ->latest('return_date')
@@ -170,6 +173,8 @@ class DashboardController extends Controller
                 'myOverdueCount',
                 'myUnpaidFines',
                 'myReservations',
+                'savedBooksCount',
+                'readingHistoryCount',
                 'recentHistory',
                 'quotaLimit',
                 'remainingQuota',

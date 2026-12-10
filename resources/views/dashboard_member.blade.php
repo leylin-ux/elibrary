@@ -8,27 +8,78 @@
     <!-- Top Interactive Auto-Sliding Bookshelf Carousel (បង្ហាញសៀវភៅទាំងអស់ដែលមានក្នុងបណ្ណាល័យ) -->
     <x-bookshelf-carousel :books="$allLibraryBooks" />
 
-    <!-- Personal Metrics Grid (4 Cards) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <!-- Personal Metrics Grid (6 Cards) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
         
         <!-- Card 1: Currently Borrowed -->
-        <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-xs flex items-center justify-between">
+        <a href="{{ route('borrows.index') }}" class="group bg-white hover:bg-slate-50/80 rounded-3xl p-5 border border-slate-100 shadow-xs flex items-center justify-between transition-all hover:shadow-md">
             <div>
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">{{ __('Currently Borrowed') }}</span>
-                <div class="flex items-baseline gap-2 mt-1">
+                <div class="flex items-baseline gap-1.5 mt-1">
                     <span class="text-2xl font-black text-slate-800">{{ $myBorrowsCount }}</span>
-                    <span class="text-xs text-slate-400 font-medium">/ {{ $quotaLimit }} {{ __('books limit') }}</span>
+                    <span class="text-xs text-slate-400 font-medium">/ {{ $quotaLimit }}</span>
                 </div>
                 <span class="text-[11px] text-emerald-600 font-semibold mt-1 block">
-                    {{ $remainingQuota }} {{ __('more allowed') }}
+                    {{ $remainingQuota }} {{ __('allowed') }}
                 </span>
             </div>
-            <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-[#6366F1] flex items-center justify-center">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+            <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-[#6366F1] flex items-center justify-center group-hover:scale-105 transition-transform shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
             </div>
-        </div>
+        </a>
 
-        <!-- Card 2: Overdue Alert -->
+        <!-- Card 2: Saved Books -->
+        <a href="{{ route('books.saved') }}" class="group bg-white hover:bg-emerald-50/40 rounded-3xl p-5 border border-slate-100 shadow-xs flex items-center justify-between transition-all hover:shadow-md hover:border-emerald-200">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">{{ __('Saved Books') }}</span>
+                <div class="flex items-baseline gap-1.5 mt-1">
+                    <span class="text-2xl font-black text-emerald-600">{{ $savedBooksCount ?? 0 }}</span>
+                    <span class="text-xs text-slate-400 font-medium">{{ __('books unit') }}</span>
+                </div>
+                <span class="text-[11px] text-emerald-600 font-semibold mt-1 block flex items-center gap-1">
+                    <span>{{ __('Saved Books') }}</span> &rarr;
+                </span>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:scale-105 transition-transform shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path></svg>
+            </div>
+        </a>
+
+        <!-- Card 3: Reading History -->
+        <a href="{{ route('books.history') }}" class="group bg-white hover:bg-violet-50/40 rounded-3xl p-5 border border-slate-100 shadow-xs flex items-center justify-between transition-all hover:shadow-md hover:border-violet-200">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">{{ __('Reading History') }}</span>
+                <div class="flex items-baseline gap-1.5 mt-1">
+                    <span class="text-2xl font-black text-violet-600">{{ $readingHistoryCount ?? 0 }}</span>
+                    <span class="text-xs text-slate-400 font-medium">{{ __('records unit') }}</span>
+                </div>
+                <span class="text-[11px] text-violet-600 font-semibold mt-1 block flex items-center gap-1">
+                    <span>{{ __('Reading Logs') }}</span> &rarr;
+                </span>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center group-hover:scale-105 transition-transform shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+        </a>
+
+        <!-- Card 4: Active Holds / Reservations -->
+        <a href="{{ route('reservations.index') }}" class="group bg-white hover:bg-blue-50/40 rounded-3xl p-5 border border-slate-100 shadow-xs flex items-center justify-between transition-all hover:shadow-md hover:border-blue-200">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">{{ __('Reservations') }}</span>
+                <div class="flex items-baseline gap-1.5 mt-1">
+                    <span class="text-2xl font-black text-[#1E3A8A]">{{ $myReservations->count() }}</span>
+                    <span class="text-xs text-slate-400 font-medium">{{ __('កក់') }}</span>
+                </div>
+                <span class="text-[11px] text-blue-600 font-semibold mt-1 block">
+                    {{ __('Active holds') }} &rarr;
+                </span>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-blue-50 text-[#1E3A8A] flex items-center justify-center group-hover:scale-105 transition-transform shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+            </div>
+        </a>
+
+        <!-- Card 5: Overdue Alert -->
         <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-xs flex items-center justify-between">
             <div>
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">{{ __('Overdue Alert') }}</span>
@@ -36,15 +87,15 @@
                     {{ $myOverdueCount }}
                 </span>
                 <span class="text-[11px] {{ $myOverdueCount > 0 ? 'text-rose-600 font-bold' : 'text-slate-400' }} mt-1 block">
-                    {{ $myOverdueCount > 0 ? __('Action Required') : __('All returns on schedule') }}
+                    {{ $myOverdueCount > 0 ? __('Action Required') : __('On schedule') }}
                 </span>
             </div>
-            <div class="w-12 h-12 rounded-2xl {{ $myOverdueCount > 0 ? 'bg-rose-50 text-rose-600' : 'bg-slate-50 text-slate-400' }} flex items-center justify-center">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <div class="w-11 h-11 rounded-2xl {{ $myOverdueCount > 0 ? 'bg-rose-50 text-rose-600' : 'bg-slate-50 text-slate-400' }} flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
             </div>
         </div>
 
-        <!-- Card 3: Unpaid Fines -->
+        <!-- Card 6: Unpaid Fines -->
         <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-xs flex items-center justify-between">
             <div>
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">{{ __('Fine ($)') }}</span>
@@ -52,29 +103,14 @@
                     ${{ number_format($myUnpaidFines, 2) }}
                 </span>
                 <span class="text-[11px] {{ $myUnpaidFines > 0 ? 'text-amber-600 font-semibold' : 'text-slate-400' }} mt-1 block">
-                    {{ $myUnpaidFines > 0 ? __('Unpaid balance at desk') : __('Good standing') }}
+                    {{ $myUnpaidFines > 0 ? __('Unpaid balance') : __('Good standing') }}
                 </span>
             </div>
-            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+            <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
             </div>
         </div>
 
-        <!-- Card 4: Active Holds / Reservations -->
-        <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-xs flex items-center justify-between">
-            <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">{{ __('Reservations') }}</span>
-                <span class="text-2xl font-black text-[#1E3A8A] mt-1 block">
-                    {{ $myReservations->count() }}
-                </span>
-                <span class="text-[11px] text-blue-600 font-semibold mt-1 block">
-                    {{ __('Active hold requests') }}
-                </span>
-            </div>
-            <div class="w-12 h-12 rounded-2xl bg-blue-50 text-[#1E3A8A] flex items-center justify-center">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-            </div>
-        </div>
     </div>
 
     <!-- UNPAID FINES / BORROWING POLICY ALERT BANNER -->
@@ -82,13 +118,14 @@
         <div class="rounded-3xl p-5 bg-rose-50/90 border border-rose-200 shadow-xs">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="flex items-start sm:items-center gap-3.5">
-                    <div class="w-12 h-12 rounded-2xl bg-rose-600 text-white shadow-md shadow-rose-600/20 flex items-center justify-center text-xl shrink-0">
-                        ⚠️
+                    <div class="w-12 h-12 rounded-2xl bg-rose-600 text-white shadow-md shadow-rose-600/20 flex items-center justify-center shrink-0">
+                        <x-icon name="alert-triangle" class="w-6 h-6" />
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
-                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">
-                                🛑 {{ __('Borrowing Temporarily Blocked (ផ្អាកការខ្ចីសៀវភៅបណ្ដោះអាសន្ន)') }}
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">
+                                <x-icon name="ban" class="w-3.5 h-3.5 shrink-0" />
+                                <span>{{ __('Borrowing Temporarily Blocked (ផ្អាកការខ្ចីសៀវភៅបណ្ដោះអាសន្ន)') }}</span>
                             </span>
                             <span class="text-xs font-mono font-bold text-rose-700">${{ number_format($myUnpaidFines, 2) }}</span>
                         </div>
@@ -114,24 +151,24 @@
     @if($user->isStudent() && $academicYearBooks->isNotEmpty())
         <x-book-showcase-section 
             :title="__('សៀវភៅណែនាំសម្រាប់និស្សិត :year', ['year' => $user->academic_year_label])" 
-            icon="🎯" 
+            icon="target" 
             iconBg="bg-indigo-50 text-indigo-600 border-indigo-100/70"
             :books="$academicYearBooks" 
             :viewAllUrl="route('books.index', ['academic_year' => $user->academic_year])" />
     @endif
 
-    <!-- SECTION 1: ✨ ស្នាដៃថ្មីចុងក្រោយ (LATEST RELEASES SHOWCASE) -->
+    <!-- SECTION 1: LATEST RELEASES SHOWCASE -->
     <x-book-showcase-section 
         :title="__('ស្នាដៃថ្មីចុងក្រោយ')" 
-        icon="✨" 
+        icon="sparkles" 
         iconBg="bg-amber-50 text-amber-500 border-amber-100/70"
         :books="$latestBooks" 
         :viewAllUrl="route('books.index', ['sort' => 'latest'])" />
 
-    <!-- SECTION 2: 🔥 ស្នាដៃកំពុងពេញនិយម (TRENDING RELEASES SHOWCASE) -->
+    <!-- SECTION 2: TRENDING RELEASES SHOWCASE -->
     <x-book-showcase-section 
         :title="__('ស្នាដៃកំពុងពេញនិយម')" 
-        icon="🔥" 
+        icon="fire" 
         iconBg="bg-rose-50 text-rose-500 border-rose-100/70"
         :books="$trendingBooks" 
         :viewAllUrl="route('books.index', ['sort' => 'trending'])" />
@@ -242,7 +279,8 @@
                                 
                                 @if($res->status === 'Approved' && $res->pickup_deadline)
                                     <p class="text-xs font-bold text-emerald-600 mt-1 flex items-center gap-1">
-                                        <span>⏰ {{ __('Pickup deadline:') }} {{ $res->pickup_deadline->format('M d, Y H:i') }}</span>
+                                        <x-icon name="clock" class="w-3.5 h-3.5 shrink-0" />
+                                        <span>{{ __('Pickup deadline:') }} {{ $res->pickup_deadline->format('M d, Y H:i') }}</span>
                                     </p>
                                 @else
                                     <p class="text-[11px] text-slate-400 mt-1">

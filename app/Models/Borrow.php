@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -64,7 +65,47 @@ class Borrow extends Model
 
     public function hasUnpaidFine(): bool
     {
-        return ! $this->fine_paid && ! $this->fine_waived && (float)$this->fine_amount > 0;
+        return ! $this->fine_paid && ! $this->fine_waived && (float) $this->fine_amount > 0;
+    }
+
+    /**
+     * Positive number of calendar days this unreturned loan is past its due date.
+     */
+    public function daysOverdue(?Carbon $asOf = null): int
+    {
+        if (! is_null($this->return_date) || ! $this->due_date) {
+            return 0;
+        }
+
+        $dueDate = Carbon::parse($this->due_date)->startOfDay();
+        $referenceDate = ($asOf ? $asOf->copy() : Carbon::today())->startOfDay();
+
+        return $referenceDate->greaterThan($dueDate)
+            ? (int) $dueDate->diffInDays($referenceDate)
+            : 0;
+    }
+
+    /**
+     * Total unpaid amount currently owed on this borrow (recorded unpaid fine or accrued overdue fine).
+     */
+    public function unpaidAmount(?Carbon $asOf = null): float
+    {
+        if ($this->fine_waived) {
+            return 0.0;
+        }
+
+        $stored = max(0.0, (float) $this->fine_amount);
+        $daysLate = $this->daysOverdue($asOf);
+
+        if ($daysLate > 0) {
+            $accrued = round($daysLate * 0.50, 2);
+            if ($this->fine_paid && $stored > 0) {
+                return max(0.0, round($accrued - $stored, 2));
+            }
+            return max($stored, $accrued);
+        }
+
+        return (! $this->fine_paid && $stored > 0) ? round($stored, 2) : 0.0;
     }
 
     public function getFineTypeLabelAttribute(): string

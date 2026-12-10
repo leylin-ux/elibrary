@@ -108,4 +108,11 @@ class Book extends Model
     {
         return !empty($this->pdf_file);
     }
+
+    public function isSavedBy(?User $user = null): bool
+    {
+        $user = $user ?? auth()->user();
+        if (!$user) return false;
+        return SavedBook::where('user_id', $user->id)->where('book_id', $this->id)->exists();
+    }
 }

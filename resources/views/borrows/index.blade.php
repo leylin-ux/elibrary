@@ -91,8 +91,8 @@
     <!-- Quick Stat Cards -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-xs flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-blue-50 text-[#1E3A8A] flex items-center justify-center font-bold text-sm">
-                📚
+            <div class="w-10 h-10 rounded-xl bg-blue-50 text-[#1E3A8A] flex items-center justify-center shrink-0">
+                <x-icon name="books" class="w-5 h-5" />
             </div>
             <div>
                 <span class="text-xs text-slate-400 font-medium block">{{ __('Total Loans') }}</span>
@@ -101,8 +101,8 @@
         </div>
 
         <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-xs flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-[#6366F1] flex items-center justify-center font-bold text-sm">
-                📖
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-[#6366F1] flex items-center justify-center shrink-0">
+                <x-icon name="book-open" class="w-5 h-5" />
             </div>
             <div>
                 <span class="text-xs text-slate-400 font-medium block">{{ __('Currently Borrowed') }}</span>
@@ -111,8 +111,8 @@
         </div>
 
         <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-xs flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-bold text-sm">
-                ⚠️
+            <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+                <x-icon name="alert-triangle" class="w-5 h-5" />
             </div>
             <div>
                 <span class="text-xs text-slate-400 font-medium block">{{ __('Overdue Loans') }}</span>
@@ -121,8 +121,8 @@
         </div>
 
         <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-xs flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-sm">
-                ✅
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                <x-icon name="check-circle" class="w-5 h-5" />
             </div>
             <div>
                 <span class="text-xs text-slate-400 font-medium block">{{ __('Returned') }}</span>
@@ -202,7 +202,7 @@
                                             <a href="{{ route('books.show', $borrow->book) }}" class="font-semibold text-slate-800 hover:text-[#1E3A8A] text-xs sm:text-sm block line-clamp-1">
                                                 {{ $borrow->book->title }}
                                             </a>
-                                            <span class="text-[11px] text-slate-400 font-mono">📍 {{ $borrow->book->location_shelf }} &bull; ISBN: {{ $borrow->book->isbn ?? 'N/A' }}</span>
+                                            <span class="text-[11px] text-slate-400 font-mono inline-flex items-center gap-1"><x-icon name="pin" class="w-3 h-3 text-rose-500 shrink-0" /> {{ $borrow->book->location_shelf }} &bull; ISBN: {{ $borrow->book->isbn ?? 'N/A' }}</span>
                                         @else
                                             <span class="font-semibold text-slate-500 text-xs sm:text-sm block">
                                                 {{ __('Book Deleted / Unavailable') }}
@@ -235,7 +235,7 @@
                                 @elseif($borrow->status === 'Lost')
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800 border border-rose-200 whitespace-nowrap">
                                         <span class="w-1.5 h-1.5 rounded-full bg-rose-600 shrink-0"></span>
-                                        <span>🔴 {{ __('Lost (បាត់សៀវភៅ)') }}</span>
+                                        <span class="inline-flex items-center gap-1"><x-icon name="dot-red" class="w-2.5 h-2.5 shrink-0" /> {{ __('Lost (បាត់សៀវភៅ)') }}</span>
                                     </span>
                                 @elseif($isOverdue)
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-[#EF4444] border border-rose-200/50 animate-pulse whitespace-nowrap">
@@ -254,7 +254,7 @@
                                 @if($borrow->fine_waived)
                                     <div>
                                         <span class="inline-flex items-center gap-1 text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md text-[10px] font-bold border border-emerald-200/60">
-                                            🎁 {{ __('Waived') }}
+                                            <span class="inline-flex items-center gap-1"><x-icon name="gift" class="w-3 h-3 shrink-0" /> {{ __('Waived') }}</span>
                                         </span>
                                         <p class="text-[10px] text-slate-400 mt-0.5 max-w-[120px] truncate" title="{{ $borrow->fine_waived_reason }}">
                                             {{ $borrow->fine_waived_reason }}
@@ -264,7 +264,7 @@
                                     <div>
                                         <span class="text-rose-600 font-bold">${{ number_format($estimatedFine, 2) }}</span>
                                         <span class="text-[10px] text-slate-500 block font-sans font-medium">{{ $borrow->fine_type_label }}</span>
-                                        @if($borrow->fine_paid)
+                                        @if($borrow->unpaidAmount() == 0 && $borrow->fine_paid)
                                             <span class="text-[10px] text-emerald-600 font-semibold block font-sans">({{ __('Settled') }})</span>
                                         @else
                                             <span class="text-[10px] text-rose-500 block font-sans font-bold">({{ __('Unpaid') }} &bull; ៛{{ number_format($estimatedFine * 4000) }})</span>
@@ -297,18 +297,18 @@
                                                 <button type="submit" 
                                                         class="px-2.5 py-1.5 text-xs font-semibold text-white bg-[#1E3A8A] hover:bg-blue-900 rounded-xl shadow-xs transition-colors flex items-center gap-1"
                                                         title="{{ __('Settle Fine (ទូទាត់ប្រាក់ពិន័យ)') }}">
-                                                    <span>💳</span>
+                                                    <x-icon name="credit-card" class="w-3.5 h-3.5 shrink-0" />
                                                     <span>{{ __('Settle') }}</span>
                                                 </button>
                                             </form>
                                         @endif
 
-                                        @if(($isOverdue || $borrow->fine_amount > 0) && !$borrow->fine_waived && !$borrow->fine_paid && $layoutUser?->canWaiveFines())
+                                        @if(($isOverdue || $borrow->fine_amount > 0) && !$borrow->fine_waived && ($borrow->unpaidAmount() > 0 || !$borrow->fine_paid) && $layoutUser?->canWaiveFines())
                                             <button type="button" 
                                                     @click="openWaiveModal({{ json_encode($borrow) }})" 
                                                     class="px-2.5 py-1.5 text-xs font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-xl shadow-2xs transition-colors flex items-center gap-1"
                                                     title="{{ __('Waive Fine (Manager Decision)') }}">
-                                                <span>🎁</span>
+                                                <x-icon name="gift" class="w-3.5 h-3.5 shrink-0" />
                                                 <span class="hidden sm:inline">{{ __('Waive') }}</span>
                                             </button>
                                         @endif
@@ -317,7 +317,7 @@
                                     <!-- Member self-view -->
                                     @if($borrow->status === 'Lost')
                                         <span class="text-xs text-rose-600 font-semibold bg-rose-50 px-2.5 py-1 rounded-lg">
-                                            🔴 {{ __('Lost Item') }}
+                                            <span class="inline-flex items-center gap-1"><x-icon name="dot-red" class="w-2.5 h-2.5 shrink-0" /> {{ __('Lost Item') }}</span>
                                         </span>
                                     @elseif($borrow->status !== 'Returned')
                                         <span class="text-xs text-indigo-600 font-semibold bg-indigo-50 px-2.5 py-1 rounded-lg">
@@ -364,7 +364,7 @@
                 <!-- Patron Quick Search & Pre-Flight Verification Box -->
                 <div class="mt-4 p-4 rounded-2xl bg-blue-50/70 border border-blue-100">
                     <label class="block text-xs font-bold text-[#1E3A8A] uppercase mb-1.5">
-                        🔍 {{ __('Pre-Flight Policy Check (Scan Member Card or Hold Code)') }}
+                        <x-icon name="search" class="w-3.5 h-3.5 inline-block mr-1 shrink-0" /> {{ __('Pre-Flight Policy Check (Scan Member Card or Hold Code)') }}
                     </label>
                     <div class="flex gap-2">
                         <input type="text" 
@@ -490,10 +490,10 @@
                                         x-model="returnCondition" 
                                         @change="if(returnCondition === 'Lost') penaltyFee = 15.00; else if(returnCondition === 'Damaged') penaltyFee = 5.00; else penaltyFee = 0.00;"
                                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-indigo-100 outline-none bg-white">
-                                    <option value="Good">🟢 {{ __('Good (Normal wear, ready for reshelving)') }}</option>
-                                    <option value="Fair">🟡 {{ __('Fair (Minor marks or creases)') }}</option>
-                                    <option value="Damaged">🟠 {{ __('Damaged (Torn pages, water damage - requires repair fee)') }}</option>
-                                    <option value="Lost">🔴 {{ __('Lost (បាត់បង់សៀវភៅ - គិតថ្លៃសងសៀវភៅថ្មី)') }}</option>
+                                    <option value="Good">{{ __('Good (Normal wear, ready for reshelving)') }}</option>
+                                    <option value="Fair">{{ __('Fair (Minor marks or creases)') }}</option>
+                                    <option value="Damaged">{{ __('Damaged (Torn pages, water damage - requires repair fee)') }}</option>
+                                    <option value="Lost">{{ __('Lost (បាត់បង់សៀវភៅ - គិតថ្លៃសងសៀវភៅថ្មី)') }}</option>
                                 </select>
                             </div>
 
@@ -506,8 +506,9 @@
                                         <input type="number" step="0.50" min="0" name="penalty_fee" x-model="penaltyFee" class="w-20 px-2 py-1 rounded-lg border border-rose-300 text-right font-bold text-rose-900 text-xs bg-white">
                                     </div>
                                 </div>
-                                <p class="text-[11px] text-rose-700" x-show="returnCondition === 'Lost'">
-                                    ⚠️ {{ __('សៀវភៅនឹងត្រូវកាត់ចេញពីបញ្ជីស្តុក (total copies ត្រូវកាត់បន្ថយ 1)។ សមាជិកដែលជំពាក់ប្រាក់ពិន័យមិនអាចខ្ចីសៀវភៅថ្មីបានទេ។') }}
+                                <p class="text-[11px] text-rose-700 flex items-start gap-1.5" x-show="returnCondition === 'Lost'">
+                                    <x-icon name="alert-triangle" class="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                                    <span>{{ __('សៀវភៅនឹងត្រូវកាត់ចេញពីបញ្ជីស្តុក (total copies ត្រូវកាត់បន្ថយ 1)។ សមាជិកដែលជំពាក់ប្រាក់ពិន័យមិនអាចខ្ចីសៀវភៅថ្មីបានទេ។') }}</span>
                                 </p>
                             </div>
 
@@ -552,8 +553,8 @@
                         <div>
                             <div class="flex items-center justify-between pb-4 border-b border-slate-100">
                                 <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg">
-                                        🎁
+                                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                                        <x-icon name="gift" class="w-5 h-5" />
                                     </div>
                                     <div>
                                         <h3 class="text-lg font-bold text-slate-900">{{ __('Waive Overdue Fine') }}</h3>
@@ -596,31 +597,31 @@
                                     <div class="flex flex-wrap gap-1.5 mt-2">
                                         <button type="button" 
                                                 @click="waiveReason = '{{ __('Medical emergency with official doctor certificate') }}'"
-                                                class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] text-slate-600">
-                                            🏥 {{ __('Medical Emergency') }}
+                                                class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] text-slate-600 inline-flex items-center gap-1">
+                                            <x-icon name="shield-check" class="w-3 h-3 text-rose-500 shrink-0" /> {{ __('Medical Emergency') }}
                                         </button>
                                         <button type="button" 
                                                 @click="waiveReason = '{{ __('Official university administrative delay or system error') }}'"
-                                                class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] text-slate-600">
-                                            🏛️ {{ __('Administrative / System Delay') }}
+                                                class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] text-slate-600 inline-flex items-center gap-1">
+                                            <x-icon name="building" class="w-3 h-3 text-blue-600 shrink-0" /> {{ __('Administrative / System Delay') }}
                                         </button>
                                         <button type="button" 
                                                 @click="waiveReason = '{{ __('Academic thesis research deadline extension approved by Dean') }}'"
-                                                class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] text-slate-600">
-                                            🎓 {{ __('Academic Thesis Extension') }}
+                                                class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] text-slate-600 inline-flex items-center gap-1">
+                                            <x-icon name="academic-cap" class="w-3 h-3 text-indigo-600 shrink-0" /> {{ __('Academic Thesis Extension') }}
                                         </button>
                                     </div>
                                 </div>
 
                                 <div class="p-3 rounded-xl bg-blue-50 border border-blue-100 text-[11px] text-blue-800 flex items-start gap-2">
-                                    <span class="text-sm">ℹ️</span>
+                                    <x-icon name="info" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
                                     <p>{{ __('Waiving this fine will immediately unblock the patron account and will be permanently recorded in the Manager audit trail.') }}</p>
                                 </div>
 
                                 <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
                                     <button type="button" @click="waiveModalOpen = false" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-semibold hover:bg-slate-50">{{ __('Cancel') }}</button>
                                     <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shadow-md flex items-center gap-1.5">
-                                        <span>🎁</span>
+                                        <x-icon name="gift" class="w-4 h-4 shrink-0" />
                                         <span>{{ __('Confirm Fine Exemption') }}</span>
                                     </button>
                                 </div>

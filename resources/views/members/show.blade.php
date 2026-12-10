@@ -122,8 +122,8 @@
                     @if($member->isStudent())
                         <div class="flex items-center justify-between pt-1 border-t border-slate-100">
                             <span class="text-slate-400">{{ __('Academic Year') }}:</span>
-                            <span class="font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-lg border border-indigo-100 text-[11px]">
-                                🎯 {{ $member->academic_year_label }}
+                            <span class="inline-flex items-center gap-1 font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-lg border border-indigo-100 text-[11px]">
+                                <x-icon name="target" class="w-3.5 h-3.5 shrink-0" /> {{ $member->academic_year_label }}
                             </span>
                         </div>
                         @if($member->major)
@@ -151,16 +151,16 @@
             <div class="bg-white rounded-3xl border {{ $totalUnpaidFines > 0 ? 'border-rose-200 bg-gradient-to-br from-white to-rose-50/30' : 'border-emerald-200 bg-gradient-to-br from-white to-emerald-50/20' }} shadow-xs p-5 space-y-3">
                 <div class="flex items-center justify-between pb-2 border-b {{ $totalUnpaidFines > 0 ? 'border-rose-100' : 'border-emerald-100' }}">
                     <h3 class="font-bold text-slate-800 uppercase tracking-wider text-xs flex items-center gap-2">
-                        <span>{{ $totalUnpaidFines > 0 ? '⚠️' : '🛡️' }}</span>
+                        <x-icon :name="$totalUnpaidFines > 0 ? 'alert-triangle' : 'shield-check'" class="w-4 h-4 shrink-0" />
                         <span>{{ __('Fines & Policy Status') }}</span>
                     </h3>
                     @if($totalUnpaidFines > 0)
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800">
-                            🛑 {{ __('Borrowing Blocked') }}
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800">
+                            <x-icon name="ban" class="w-3 h-3 shrink-0" /> {{ __('Borrowing Blocked') }}
                         </span>
                     @else
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
-                            ✓ {{ __('Eligible to Borrow') }}
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                            <x-icon name="check" class="w-3 h-3 shrink-0" /> {{ __('Eligible to Borrow') }}
                         </span>
                     @endif
                 </div>
@@ -190,12 +190,14 @@
                 </div>
 
                 @if($totalUnpaidFines > 0)
-                    <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-[11px] text-rose-800 leading-tight">
-                        ⛔ {{ __('សមាជិកមានប្រាក់ពិន័យជំពាក់ (សងយឺត ឬបាត់សៀវភៅ)។ ប្រព័ន្ធផ្អាកការខ្ចីសៀវភៅថ្មីដោយស្វ័យប្រវត្ត។') }}
+                    <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-[11px] text-rose-800 leading-tight flex items-start gap-1.5">
+                        <x-icon name="ban" class="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                        <span>{{ __('សមាជិកមានប្រាក់ពិន័យជំពាក់ (សងយឺត ឬបាត់សៀវភៅ)។ ប្រព័ន្ធផ្អាកការខ្ចីសៀវភៅថ្មីដោយស្វ័យប្រវត្ត។') }}</span>
                     </div>
                 @else
-                    <div class="p-2 rounded-xl bg-emerald-50 text-[11px] text-emerald-800">
-                        ✓ {{ __('គណនីស្អាតស្អំ គ្មានប្រាក់ពិន័យជំពាក់។ អាចខ្ចីសៀវភៅបានតាមកូតាកំណត់។') }}
+                    <div class="p-2 rounded-xl bg-emerald-50 text-[11px] text-emerald-800 flex items-start gap-1.5">
+                        <x-icon name="check" class="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                        <span>{{ __('គណនីស្អាតស្អំ គ្មានប្រាក់ពិន័យជំពាក់។ អាចខ្ចីសៀវភៅបានតាមកូតាកំណត់។') }}</span>
                     </div>
                 @endif
             </div>
@@ -294,7 +296,7 @@
                                             </a>
                                             <p class="text-xs text-slate-500 mt-0.5">{{ $loan->book->author }}</p>
                                             <div class="flex items-center gap-2 mt-1 text-[11px] text-slate-400 font-mono">
-                                                <span>📍 {{ $loan->book->location_shelf }}</span>
+                                                <span class="inline-flex items-center gap-1"><x-icon name="pin" class="w-3 h-3 text-rose-500 shrink-0" /> {{ $loan->book->location_shelf }}</span>
                                                 <span>&bull;</span>
                                                 <span>ISBN: {{ $loan->book->isbn ?? 'N/A' }}</span>
                                             </div>
@@ -448,8 +450,8 @@
             <div class="bg-white rounded-3xl border border-slate-100 shadow-xs p-6">
                 <div class="flex items-center justify-between mb-4">
                     <div class="flex items-center gap-2">
-                        <div class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-bold text-xs">
-                            💳
+                        <div class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+                            <x-icon name="credit-card" class="w-4 h-4" />
                         </div>
                         <div>
                             <h3 class="text-sm font-bold text-slate-900">{{ __('Fines & Penalties History (ប្រវត្តិប្រាក់ពិន័យ និងថ្លៃសងសៀវភៅ)') }}</h3>
@@ -459,12 +461,12 @@
 
                     <div class="flex items-center gap-2">
                         @if($totalUnpaidFines > 0)
-                            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200">
-                                🛑 {{ __('Unpaid') }}: ${{ number_format($totalUnpaidFines, 2) }}
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200">
+                                <x-icon name="ban" class="w-3.5 h-3.5 shrink-0" /> {{ __('Unpaid') }}: ${{ number_format($totalUnpaidFines, 2) }}
                             </span>
                         @else
-                            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
-                                ✓ {{ __('All Settled') }}
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                                <x-icon name="check" class="w-3.5 h-3.5 shrink-0" /> {{ __('All Settled') }}
                             </span>
                         @endif
                     </div>
@@ -489,7 +491,7 @@
                                         <td class="py-3 px-4 font-bold text-slate-800">
                                             @if($fine->book)
                                                 <a href="{{ route('books.show', $fine->book) }}" class="hover:text-[#1E3A8A] flex items-center gap-1.5">
-                                                    <span>📖</span>
+                                                    <x-icon name="book-open" class="w-3.5 h-3.5 text-indigo-500 shrink-0" />
                                                     <span class="line-clamp-1">{{ $fine->book->title }}</span>
                                                 </a>
                                             @else
@@ -501,22 +503,27 @@
                                                 {{ $fine->fine_type_label }}
                                             </span>
                                         </td>
-                                        <td class="py-3 px-4 font-mono font-bold {{ $fine->hasUnpaidFine() ? 'text-rose-600' : 'text-slate-700' }}">
-                                            ${{ number_format($fine->fine_amount, 2) }}
-                                            <span class="block text-[10px] text-slate-400 font-sans">៛{{ number_format($fine->fine_amount * 4000) }}</span>
+                                        @php
+                                            $rowUnpaid = $fine->unpaidAmount();
+                                            $displayFineAmount = $rowUnpaid > 0 ? $rowUnpaid : max(0, (float) $fine->fine_amount);
+                                            $isRowUnpaid = $rowUnpaid > 0 || $fine->hasUnpaidFine();
+                                        @endphp
+                                        <td class="py-3 px-4 font-mono font-bold {{ $isRowUnpaid ? 'text-rose-600' : 'text-slate-700' }}">
+                                            ${{ number_format($displayFineAmount, 2) }}
+                                            <span class="block text-[10px] text-slate-400 font-sans">៛{{ number_format($displayFineAmount * 4000) }}</span>
                                         </td>
                                         <td class="py-3 px-4">
                                             @if($fine->fine_waived)
-                                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-50 text-purple-700 border border-purple-200" title="{{ $fine->fine_waived_reason }}">
-                                                    🎁 {{ __('Waived') }}
+                                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-50 text-purple-700 border border-purple-200" title="{{ $fine->fine_waived_reason }}">
+                                                    <x-icon name="gift" class="w-3 h-3 shrink-0" /> {{ __('Waived') }}
                                                 </span>
-                                            @elseif($fine->fine_paid)
-                                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
-                                                    ✓ {{ __('Paid / Settled') }}
+                                            @elseif(! $isRowUnpaid && $fine->fine_paid)
+                                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                                                    <x-icon name="check" class="w-3 h-3 shrink-0" /> {{ __('Paid / Settled') }}
                                                 </span>
                                             @else
-                                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 animate-pulse">
-                                                    🛑 {{ __('Unpaid') }}
+                                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 animate-pulse">
+                                                    <x-icon name="ban" class="w-3 h-3 shrink-0" /> {{ __('Unpaid') }}
                                                 </span>
                                             @endif
                                         </td>
@@ -530,8 +537,8 @@
                                             @if($fine->hasUnpaidFine())
                                                 <form action="{{ route('borrows.settle-fine', $fine) }}" method="POST" class="inline" onsubmit="return confirm('{{ __('Are you sure you want to settle this fine of $:amount?', ['amount' => number_format($fine->fine_amount, 2)]) }}');">
                                                     @csrf
-                                                    <button type="submit" class="px-3 py-1 bg-[#1E3A8A] hover:bg-blue-900 text-white rounded-lg font-semibold text-xs shadow-xs transition-colors">
-                                                        💳 {{ __('Settle Fine') }}
+                                                    <button type="submit" class="inline-flex items-center gap-1 px-3 py-1 bg-[#1E3A8A] hover:bg-blue-900 text-white rounded-lg font-semibold text-xs shadow-xs transition-colors">
+                                                        <x-icon name="credit-card" class="w-3.5 h-3.5 shrink-0" /> {{ __('Settle Fine') }}
                                                     </button>
                                                 </form>
                                             @else
@@ -591,7 +598,7 @@
 
                     <!-- Conditional Student: Academic Year & Major -->
                     <div x-show="currentMember.member_type === 'Student'" class="sm:col-span-2 p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-100 space-y-2.5">
-                        <span class="text-xs font-bold text-indigo-900 block">🎯 {{ __('Student Academic Information') }}</span>
+                        <span class="text-xs font-bold text-indigo-900 flex items-center gap-1.5"><x-icon name="target" class="w-4 h-4 text-indigo-600 shrink-0" /> {{ __('Student Academic Information') }}</span>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">{{ __('Academic Year (ឆ្នាំសិក្សា)') }}</label>

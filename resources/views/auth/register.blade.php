@@ -57,12 +57,12 @@
             <div class="flex items-center bg-white/15 backdrop-blur-xl rounded-2xl p-1 shadow-lg border border-white/20 text-xs">
                 <a href="{{ route('lang.switch', 'km') }}" 
                    class="px-3 py-1.5 rounded-xl font-bold transition-all flex items-center gap-1.5 {{ app()->getLocale() === 'km' ? 'bg-[#1E3A8A] text-white shadow-sm' : 'text-blue-100 hover:text-white' }}">
-                    <span>🇰🇭</span>
+                    <x-icon name="flag-km" class="w-4 h-3.5 rounded-[2px] shrink-0" />
                     <span>ភាសាខ្មែរ</span>
                 </a>
                 <a href="{{ route('lang.switch', 'en') }}" 
                    class="px-3 py-1.5 rounded-xl font-bold transition-all flex items-center gap-1.5 {{ app()->getLocale() === 'en' ? 'bg-[#1E3A8A] text-white shadow-sm' : 'text-blue-100 hover:text-white' }}">
-                    <span>🇬🇧</span>
+                    <x-icon name="flag-en" class="w-4 h-3.5 rounded-[2px] shrink-0" />
                     <span>English</span>
                 </a>
             </div>
@@ -260,7 +260,7 @@
                     <!-- Library Agreement Card -->
                     <div class="p-4 bg-blue-50/80 rounded-2xl border border-blue-100 text-xs text-blue-950 space-y-1">
                         <div class="flex items-center gap-2 font-bold text-[#1E3A8A]">
-                            <span>📜</span>
+                            <x-icon name="document" class="w-4 h-4 shrink-0" />
                             <span>{{ __('Library Card Agreement') }}</span>
                         </div>
                         <p class="text-slate-600 leading-relaxed text-[11px]">
@@ -277,7 +277,7 @@
                         <button type="submit" 
                                 class="flex-1 py-3 rounded-xl bg-[#1E3A8A] hover:bg-blue-900 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-blue-950/20 transition-all flex items-center justify-center gap-2 cursor-pointer">
                             <span>{{ __('Complete Registration') }}</span>
-                            <span>✓</span>
+                            <x-icon name="check" class="w-4 h-4 shrink-0" />
                         </button>
                     </div>
                 </div>

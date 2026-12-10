@@ -269,7 +269,7 @@
         <button @click="activeTab = 'fines'" 
                 :class="activeTab === 'fines' ? 'bg-amber-600 text-white shadow-xs' : 'text-slate-600 hover:text-amber-800 hover:bg-amber-50'"
                 class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">
-            <span class="text-sm">🎁</span>
+            <x-icon name="gift" class="w-4 h-4 shrink-0" />
             <span>4. {{ __('Fines & Waived Fees') }}</span>
         </button>
 
@@ -305,7 +305,7 @@
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
                 <div>
                     <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2 flex-wrap">
-                        <span>📊 {{ __('Borrow & Return Comparison') }}</span>
+                        <span class="inline-flex items-center gap-1.5"><x-icon name="chart" class="w-5 h-5 text-indigo-600 shrink-0" /> {{ __('Borrow & Return Comparison') }}</span>
                         <span class="text-xs px-2.5 py-0.5 rounded-full bg-blue-50 text-[#1E3A8A] font-semibold font-mono">
                             @if($circulationPeriod === 'daily')
                                 {{ sprintf('%02d', $selectedMonth) }}/{{ $selectedYear }} ({{ __('Day') }})
@@ -528,7 +528,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
                     <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                        <span>📚 {{ __('Top Borrowed Books') }}</span>
+                        <span class="inline-flex items-center gap-1.5"><x-icon name="books" class="w-5 h-5 text-indigo-600 shrink-0" /> {{ __('Top Borrowed Books') }}</span>
                         <span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 font-bold">{{ __('Ranked by Popularity') }}</span>
                     </h2>
                     <p class="text-xs text-slate-500 mt-0.5">{{ __('Books with highest borrowing frequency across all patrons.') }}</p>
@@ -564,15 +564,15 @@
                                 <td class="py-4 px-4 text-center">
                                     @if($index === 0)
                                         <span class="w-7 h-7 rounded-full bg-amber-400 text-white font-extrabold flex items-center justify-center text-xs shadow-md shadow-amber-400/30 mx-auto">
-                                            🥇
+                                            <x-icon name="medal-1" class="w-4 h-4" />
                                         </span>
                                     @elseif($index === 1)
                                         <span class="w-7 h-7 rounded-full bg-slate-300 text-slate-800 font-extrabold flex items-center justify-center text-xs shadow-md mx-auto">
-                                            🥈
+                                            <x-icon name="medal-1" class="w-4 h-4" />
                                         </span>
                                     @elseif($index === 2)
                                         <span class="w-7 h-7 rounded-full bg-amber-700 text-white font-extrabold flex items-center justify-center text-xs shadow-md mx-auto">
-                                            🥉
+                                            <x-icon name="medal-1" class="w-4 h-4" />
                                         </span>
                                     @else
                                         <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-600 font-bold flex items-center justify-center text-xs mx-auto">
@@ -666,7 +666,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
                     <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                        <span>👥 {{ __('Most Active Members') }}</span>
+                        <span class="inline-flex items-center gap-1.5"><x-icon name="users" class="w-5 h-5 text-emerald-600 shrink-0" /> {{ __('Most Active Members') }}</span>
                         <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold">{{ __('Patron Leaderboard') }}</span>
                     </h2>
                     <p class="text-xs text-slate-500 mt-0.5">{{ __('Patrons with highest volume of book borrows and library circulation.') }}</p>
@@ -698,11 +698,11 @@
                                 <!-- Leaderboard Rank -->
                                 <td class="py-4 px-4 text-center">
                                     @if($index === 0)
-                                        <span class="w-7 h-7 rounded-full bg-amber-400 text-white font-extrabold flex items-center justify-center text-xs shadow-md shadow-amber-400/30 mx-auto">🥇</span>
+                                        <span class="w-7 h-7 rounded-full bg-amber-400 text-white font-extrabold flex items-center justify-center text-xs shadow-md shadow-amber-400/30 mx-auto"><x-icon name="medal-1" class="w-4 h-4" /></span>
                                     @elseif($index === 1)
-                                        <span class="w-7 h-7 rounded-full bg-slate-300 text-slate-800 font-extrabold flex items-center justify-center text-xs shadow-md mx-auto">🥈</span>
+                                        <span class="w-7 h-7 rounded-full bg-slate-300 text-slate-800 font-extrabold flex items-center justify-center text-xs shadow-md mx-auto"><x-icon name="medal-1" class="w-4 h-4" /></span>
                                     @elseif($index === 2)
-                                        <span class="w-7 h-7 rounded-full bg-amber-700 text-white font-extrabold flex items-center justify-center text-xs shadow-md mx-auto">🥉</span>
+                                        <span class="w-7 h-7 rounded-full bg-amber-700 text-white font-extrabold flex items-center justify-center text-xs shadow-md mx-auto"><x-icon name="medal-1" class="w-4 h-4" /></span>
                                     @else
                                         <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-600 font-bold flex items-center justify-center text-xs mx-auto">{{ $index + 1 }}</span>
                                     @endif
@@ -791,8 +791,8 @@
             <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-xs">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">{{ __('Total Fines Collected') }}</span>
-                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
-                        💵
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                        <x-icon name="dollar" class="w-5 h-5" />
                     </div>
                 </div>
                 <div class="mt-3">
@@ -805,8 +805,8 @@
             <div class="bg-white rounded-3xl p-5 border border-amber-100 shadow-xs">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-bold text-amber-700 uppercase tracking-wider">{{ __('Total Fines Waived') }}</span>
-                    <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center font-bold">
-                        🎁
+                    <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+                        <x-icon name="gift" class="w-5 h-5" />
                     </div>
                 </div>
                 <div class="mt-3">
@@ -819,13 +819,13 @@
             <div class="bg-white rounded-3xl p-5 border border-rose-100 shadow-xs">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-bold text-rose-600 uppercase tracking-wider">{{ __('Pending Overdue Fines') }}</span>
-                    <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-bold">
-                        ⚠️
+                    <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+                        <x-icon name="alert-triangle" class="w-5 h-5" />
                     </div>
                 </div>
                 <div class="mt-3">
-                    <span class="text-2xl sm:text-3xl font-black text-rose-600">${{ number_format($totalPendingFinesYear, 2) }}</span>
-                    <p class="text-xs text-slate-500 font-mono mt-0.5">៛{{ number_format($totalPendingFinesYear * 4000) }} ({{ __('Unsettled Accounts') }})</p>
+                    <span class="text-2xl sm:text-3xl font-black text-rose-600">${{ number_format($totalAllUnpaidFines, 2) }}</span>
+                    <p class="text-xs text-slate-500 font-mono mt-0.5">៛{{ number_format($totalAllUnpaidFines * 4000) }} ({{ __('Unsettled Accounts') }}@if($totalUnpaidCasesCount > 0) &bull; {{ $totalUnpaidCasesCount }}@endif)</p>
                 </div>
             </div>
         </div>
@@ -835,7 +835,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
                     <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                        <span>🎁 {{ __('Monthly Fines & Waived Fees Breakdown') }}</span>
+                        <span class="inline-flex items-center gap-1.5"><x-icon name="gift" class="w-5 h-5 text-amber-600 shrink-0" /> {{ __('Monthly Fines & Waived Fees Breakdown') }}</span>
                         <span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 font-bold font-mono">{{ $selectedYear }}</span>
                     </h2>
                     <p class="text-xs text-slate-500 mt-0.5">{{ __('Tracking library fine revenues collected vs. special exemptions approved by Manager.') }}</p>
@@ -875,8 +875,8 @@
                                 </td>
                                 <td class="py-3.5 px-4 text-center">
                                     @if($row['waived_count'] > 0)
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
-                                            🎁 {{ $row['waived_count'] }}
+                                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                                            <x-icon name="gift" class="w-3 h-3 shrink-0" /> {{ $row['waived_count'] }}
                                         </span>
                                     @else
                                         <span class="text-xs text-slate-300">0</span>
@@ -912,7 +912,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
                     <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                        <span>⚠️ {{ __('Overdue Books') }}</span>
+                        <span class="inline-flex items-center gap-1.5"><x-icon name="alert-triangle" class="w-5 h-5 text-rose-600 shrink-0" /> {{ __('Overdue Books') }}</span>
                         @if($overdueBorrows->count() > 0)
                             <span class="text-xs px-2.5 py-0.5 rounded-full bg-red-100 text-[#EF4444] font-bold">{{ $overdueBorrows->count() }} {{ __('Overdue Items') }}</span>
                         @endif
@@ -1048,7 +1048,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div>
                     <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                        <span>📦 {{ __('Zero Available Stock & Inventory Audit') }}</span>
+                        <span class="inline-flex items-center gap-1.5"><x-icon name="archive" class="w-5 h-5 text-slate-600 shrink-0" /> {{ __('Zero Available Stock & Inventory Audit') }}</span>
                         <span class="text-xs px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 font-bold">{{ $lostBooks->count() }} {{ __('Titles at 0 Copies') }}</span>
                     </h2>
                     <p class="text-xs text-slate-500 mt-0.5">{{ __('Books with zero shelf availability. Compare total catalog copies against active loans to identify lost or missing items.') }}</p>
@@ -1086,7 +1086,7 @@
                                              class="w-9 h-12 rounded-lg object-cover ring-1 ring-slate-200">
                                         <div>
                                             <p class="font-bold text-slate-800 text-xs sm:text-sm">{{ $lostBook->title }}</p>
-                                            <span class="text-[11px] text-slate-400 font-mono">📍 {{ $lostBook->location_shelf }} &bull; ISBN: {{ $lostBook->isbn ?? 'N/A' }}</span>
+                                            <span class="text-[11px] text-slate-400 font-mono inline-flex items-center gap-1"><x-icon name="pin" class="w-3 h-3 text-rose-500 shrink-0" /> {{ $lostBook->location_shelf }} &bull; ISBN: {{ $lostBook->isbn ?? 'N/A' }}</span>
                                         </div>
                                     </div>
                                 </td>
@@ -1105,11 +1105,11 @@
                                 <td class="py-3.5 px-4 text-center">
                                     @if($missingCopies > 0)
                                         <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">
-                                            ⚠️ {{ __('Missing: :count copies', ['count' => $missingCopies]) }}
+                                            <x-icon name="alert-triangle" class="w-3.5 h-3.5 shrink-0" /> {{ __('Missing: :count copies', ['count' => $missingCopies]) }}
                                         </span>
                                     @else
                                         <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
-                                            📚 {{ __('All copies on active loan') }}
+                                            <x-icon name="books" class="w-3.5 h-3.5 shrink-0" /> {{ __('All copies on active loan') }}
                                         </span>
                                     @endif
                                 </td>
@@ -1140,7 +1140,7 @@
         <div class="bg-white rounded-3xl p-6 border border-slate-100 shadow-xs print-hide">
             <div class="max-w-2xl">
                 <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                    <span>🔍 {{ __('Search Member by Full Name') }}</span>
+                    <span class="inline-flex items-center gap-1.5"><x-icon name="search" class="w-5 h-5 text-indigo-600 shrink-0" /> {{ __('Search Member by Full Name') }}</span>
                 </h2>
                 <p class="text-xs text-slate-500 mt-0.5">{{ __('Enter patron full name or card ID to audit their entire borrowing record, dates, and active loans.') }}</p>
                 
@@ -1229,10 +1229,10 @@
                                 @endif
                             </div>
                             <div class="flex items-center flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500 mt-1">
-                                <span class="font-mono">💳 {{ $selectedMember->card_id ?? 'No Card' }}</span>
-                                <span>🎓 {{ __($selectedMember->member_type ?? 'Student') }}</span>
-                                <span>📞 {{ $selectedMember->phone ?? '-' }}</span>
-                                <span>✉️ {{ $selectedMember->email }}</span>
+                                <span class="font-mono inline-flex items-center gap-1"><x-icon name="credit-card" class="w-3.5 h-3.5 text-slate-500 shrink-0" /> {{ $selectedMember->card_id ?? 'No Card' }}</span>
+                                <span class="inline-flex items-center gap-1"><x-icon name="academic-cap" class="w-3.5 h-3.5 text-indigo-500 shrink-0" /> {{ __($selectedMember->member_type ?? 'Student') }}</span>
+                                <span class="inline-flex items-center gap-1"><x-icon name="phone" class="w-3.5 h-3.5 text-emerald-500 shrink-0" /> {{ $selectedMember->phone ?? '-' }}</span>
+                                <span class="inline-flex items-center gap-1"><x-icon name="mail" class="w-3.5 h-3.5 text-blue-500 shrink-0" /> {{ $selectedMember->email }}</span>
                             </div>
                         </div>
                     </div>
@@ -1280,7 +1280,7 @@
                 <div class="mt-8">
                     <div class="flex items-center justify-between mb-4">
                         <h4 class="text-base font-bold text-slate-800 flex items-center gap-2">
-                            <span>📖 {{ __('Borrowing History & Books Audit') }}</span>
+                            <span class="inline-flex items-center gap-1.5"><x-icon name="book-open" class="w-5 h-5 text-indigo-600 shrink-0" /> {{ __('Borrowing History & Books Audit') }}</span>
                             <span class="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">{{ $selectedMember->borrows->count() }} {{ __('records') }}</span>
                         </h4>
                     </div>
@@ -1366,12 +1366,19 @@
 
                                         <!-- Fine Amount -->
                                         <td class="py-3.5 px-4 text-center font-mono text-xs">
-                                            @if($loan->fine_amount > 0)
-                                                <span class="font-bold {{ $loan->fine_paid ? 'text-slate-600 line-through' : 'text-red-600' }}">
-                                                    ${{ number_format($loan->fine_amount, 2) }}
+                                            @php
+                                                $loanUnpaid = $loan->unpaidAmount();
+                                                $loanFineDisplay = $loanUnpaid > 0 ? $loanUnpaid : max(0, (float) $loan->fine_amount);
+                                                $isLoanUnpaid = $loanUnpaid > 0 || ($loan->fine_amount > 0 && ! $loan->fine_paid && ! $loan->fine_waived);
+                                            @endphp
+                                            @if($loan->fine_waived)
+                                                <span class="text-amber-700 font-semibold">{{ __('Waived') }}</span>
+                                            @elseif($loanFineDisplay > 0)
+                                                <span class="font-bold {{ $isLoanUnpaid ? 'text-red-600' : 'text-slate-600 line-through' }}">
+                                                    ${{ number_format($loanFineDisplay, 2) }}
                                                 </span>
-                                                <span class="text-[10px] block text-slate-400">
-                                                    {{ $loan->fine_paid ? __('Paid') : __('Unpaid') }}
+                                                <span class="text-[10px] block {{ $isLoanUnpaid ? 'text-red-500 font-semibold' : 'text-slate-400' }}">
+                                                    {{ $isLoanUnpaid ? __('Unpaid') : __('Paid') }}
                                                 </span>
                                             @else
                                                 <span class="text-slate-400">$0.00</span>

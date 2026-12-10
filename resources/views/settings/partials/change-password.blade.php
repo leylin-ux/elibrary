@@ -2,7 +2,8 @@
      x-data="{ showPass: false }">
     <div class="border-b border-slate-100 pb-4">
         <h3 class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
-            <span>🔒 {{ __('Change Password') }}</span>
+            <x-icon name="lock" class="w-5 h-5 text-[#1E3A8A] shrink-0" />
+            <span>{{ __('Change Password') }}</span>
         </h3>
         <p class="text-xs text-slate-500 mt-0.5">
             {{ __('Update your account login password for enhanced security.') }}
@@ -65,7 +66,8 @@
             <!-- Password Guidelines Card -->
             <div class="p-5 rounded-2xl bg-amber-50/50 border border-amber-200/60 space-y-3 self-start">
                 <h4 class="text-xs font-bold text-amber-900 flex items-center gap-1.5">
-                    <span>🛡️ {{ __('Security Checklist') }}</span>
+                    <x-icon name="shield-check" class="w-4 h-4 text-amber-700 shrink-0" />
+                    <span>{{ __('Security Checklist') }}</span>
                 </h4>
                 <ul class="space-y-2 text-xs text-amber-800">
                     <li class="flex items-center gap-2">

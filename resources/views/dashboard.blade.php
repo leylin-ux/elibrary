@@ -7,8 +7,8 @@
     <!-- Header Greeting & Quick Actions -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-            <h1 class="text-2xl lg:text-3xl font-bold tracking-tight text-[#1E3A8A]">
-                {{ __('Welcome to Dashboard') }}, {{ auth()->user()->name ?? __('Administrator') }}! 👋
+            <h1 class="text-2xl lg:text-3xl font-bold tracking-tight text-[#1E3A8A] flex items-center gap-2">
+                <span>{{ __('Welcome to Dashboard') }}, {{ auth()->user()->name ?? __('Administrator') }}!</span>
             </h1>
             <p class="text-sm text-slate-500 mt-1">{{ __('Here is the real-time activity and circulation performance of your library today.') }}</p>
         </div>
@@ -99,8 +99,8 @@
     @if(isset($pendingReservationsCount) && $pendingReservationsCount > 0)
         <div class="p-5 rounded-3xl bg-gradient-to-r from-amber-500 via-amber-600 to-orange-500 text-white shadow-lg shadow-amber-500/20 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div class="flex items-center gap-3.5">
-                <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-2xl shrink-0">
-                    🔔
+                <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center shrink-0">
+                    <x-icon name="bell" class="w-6 h-6 text-white" />
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
@@ -443,19 +443,19 @@
                             @elseif(str_contains($log->action, 'RETURN') || str_contains($log->action, 'ACTIVATE')) bg-teal-100 text-teal-700
                             @else bg-blue-100 text-blue-700 @endif">
                             @if(str_contains($log->action, 'WAIVE'))
-                                🎁
+                                <x-icon name="gift" class="w-4 h-4" />
                             @elseif(str_contains($log->action, 'CANCEL'))
-                                🚫
+                                <x-icon name="ban" class="w-4 h-4" />
                             @elseif(str_contains($log->action, 'DELETE'))
-                                🗑️
+                                <x-icon name="trash" class="w-4 h-4" />
                             @elseif(str_contains($log->action, 'SUSPEND') || str_contains($log->action, 'BLOCK'))
-                                ⚠️
+                                <x-icon name="alert-triangle" class="w-4 h-4" />
                             @elseif(str_contains($log->action, 'POLICY') || str_contains($log->action, 'ROLE'))
-                                ⚙️
+                                <x-icon name="cog" class="w-4 h-4" />
                             @elseif(str_contains($log->action, 'RETURN') || str_contains($log->action, 'ACTIVATE'))
-                                ✅
+                                <x-icon name="check-circle" class="w-4 h-4" />
                             @else
-                                📋
+                                <x-icon name="document" class="w-4 h-4" />
                             @endif
                         </div>
 

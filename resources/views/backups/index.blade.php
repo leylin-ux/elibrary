@@ -29,7 +29,7 @@
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
             <h1 class="text-2xl lg:text-3xl font-extrabold tracking-tight text-[#1E3A8A] flex items-center gap-2">
-                <span>💾</span>
+                <x-icon name="database" class="w-7 h-7 text-[#1E3A8A] shrink-0" />
                 <span>{{ __('Data Backup & Recovery') }}</span>
             </h1>
             <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-2xl leading-relaxed">
@@ -71,8 +71,8 @@
             <div>
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2">
-                        <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-base shadow-xs">
-                            💾
+                        <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shadow-xs">
+                            <x-icon name="database" class="w-5 h-5" />
                         </div>
                         <div>
                             <h3 class="text-sm font-bold text-slate-800">{{ __('Server Drive D Storage') }}</h3>
@@ -111,8 +111,8 @@
             <div>
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2">
-                        <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-base shadow-xs">
-                            📦
+                        <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shadow-xs">
+                            <x-icon name="archive" class="w-5 h-5" />
                         </div>
                         <div>
                             <h3 class="text-sm font-bold text-slate-800">{{ __('Total Backup Archives') }}</h3>
@@ -147,8 +147,8 @@
             <div>
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2">
-                        <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-base shadow-xs">
-                            ⏱️
+                        <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shadow-xs">
+                            <x-icon name="clock" class="w-5 h-5" />
                         </div>
                         <div>
                             <h3 class="text-sm font-bold text-slate-800">{{ __('Schedule & Last Run Status') }}</h3>
@@ -210,7 +210,7 @@
         <div class="p-6 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
                 <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                    <span>🗄️</span>
+                    <x-icon name="archive" class="w-5 h-5 text-slate-600 shrink-0" />
                     <span>{{ __('Backup History on Drive D') }}</span>
                     <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600">
                         {{ $backups->total() }}
@@ -290,12 +290,12 @@
                             <td class="px-6 py-4">
                                 @if($b->backup_type === 'auto')
                                     <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-purple-50 text-purple-700 border border-purple-200/60">
-                                        <span>⏰</span>
+                                        <x-icon name="clock" class="w-3.5 h-3.5 shrink-0" />
                                         <span>{{ __('Automatic 12:00 AM') }}</span>
                                     </span>
                                 @else
                                     <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200/60">
-                                        <span>👤</span>
+                                        <x-icon name="user" class="w-3.5 h-3.5 shrink-0" />
                                         <span>{{ __('Manual (Super Admin)') }}</span>
                                     </span>
                                 @endif
@@ -309,8 +309,8 @@
                             <!-- Content Details (Tables & Files) -->
                             <td class="px-6 py-4">
                                 <div class="space-y-0.5 text-[11px]">
-                                    <span class="text-slate-600 block">📊 <strong>{{ $b->tables_count }}</strong> {{ __('Database Tables') }}</span>
-                                    <span class="text-slate-400 block">📁 <strong>{{ $b->files_count }}</strong> {{ __('Media & PDF Files') }}</span>
+                                    <span class="text-slate-600 flex items-center gap-1"><x-icon name="database" class="w-3.5 h-3.5 text-slate-500 shrink-0" /> <strong>{{ $b->tables_count }}</strong> {{ __('Database Tables') }}</span>
+                                    <span class="text-slate-400 flex items-center gap-1"><x-icon name="document" class="w-3.5 h-3.5 text-slate-400 shrink-0" /> <strong>{{ $b->files_count }}</strong> {{ __('Media & PDF Files') }}</span>
                                 </div>
                             </td>
 
@@ -412,7 +412,7 @@
     <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-xs">
         <div class="border-b border-slate-100 pb-4 mb-6">
             <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                <span>⚙️</span>
+                <x-icon name="cog" class="w-5 h-5 text-slate-600 shrink-0" />
                 <span>{{ __('Backup Configuration') }}</span>
             </h2>
             <p class="text-xs text-slate-400 mt-0.5">
@@ -510,8 +510,8 @@
     <!-- Automation & Scheduling Information Card -->
     <div class="bg-gradient-to-r from-blue-50/80 via-indigo-50/50 to-slate-50 rounded-3xl p-6 border border-blue-100/80 shadow-xs">
         <div class="flex items-start gap-4">
-            <div class="w-10 h-10 rounded-2xl bg-[#1E3A8A] text-white flex items-center justify-center shrink-0 shadow-md shadow-blue-950/20 text-lg">
-                💡
+            <div class="w-10 h-10 rounded-2xl bg-[#1E3A8A] text-white flex items-center justify-center shrink-0 shadow-md shadow-blue-950/20">
+                <x-icon name="lightbulb" class="w-5 h-5" />
             </div>
             <div class="space-y-2 flex-1">
                 <h3 class="text-sm font-bold text-slate-800">
@@ -595,8 +595,9 @@
                     {{ __('Are you sure you want to restore the database from the backup file:') }} <br>
                     <strong class="font-mono text-slate-800 text-[11px]" x-text="restoreTarget.filename"></strong> ?
                 </p>
-                <div class="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200/60 text-[11px] text-amber-800 text-left">
-                    ⚠️ <strong>{{ __('Important Note:') }}</strong> {{ __('All current library data will be completely overwritten and replaced with data from this backup file. Please proceed with caution.') }}
+                <div class="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200/60 text-[11px] text-amber-800 text-left flex items-start gap-2">
+                    <x-icon name="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                    <span><strong>{{ __('Important Note:') }}</strong> {{ __('All current library data will be completely overwritten and replaced with data from this backup file. Please proceed with caution.') }}</span>
                 </div>
             </div>
             <form :action="'{{ url('backups') }}/' + restoreTarget.id + '/restore'" method="POST" class="flex items-center justify-end gap-3 pt-3">

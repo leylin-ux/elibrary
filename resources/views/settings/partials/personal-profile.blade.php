@@ -10,7 +10,8 @@
      }">
     <div class="border-b border-slate-100 pb-4">
         <h3 class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
-            <span>👤 {{ __('Personal Account Information') }}</span>
+            <x-icon name="user" class="w-5 h-5 text-[#1E3A8A] shrink-0" />
+            <span>{{ __('Personal Account Information') }}</span>
         </h3>
         <p class="text-xs text-slate-500 mt-0.5">
             {{ __('Update your personal details, contact information, and avatar photo.') }}
@@ -65,11 +66,11 @@
                 </span>
                 <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-bold bg-white border border-blue-200/60 text-slate-800">
                     @if($user->role === 'admin')
-                        👑 {{ __('Administrator') }}
+                        <x-icon name="crown" class="w-4 h-4 text-amber-500 shrink-0" /> {{ __('Administrator') }}
                     @elseif($user->role === 'librarian')
-                        📚 {{ __('Librarian') }}
+                        <x-icon name="books" class="w-4 h-4 text-indigo-600 shrink-0" /> {{ __('Librarian') }}
                     @else
-                        🎓 {{ __($user->member_type ?? 'Member') }}
+                        <x-icon name="academic-cap" class="w-4 h-4 text-emerald-600 shrink-0" /> {{ __($user->member_type ?? 'Member') }}
                     @endif
                 </span>
             </div>

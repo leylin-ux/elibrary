@@ -112,12 +112,12 @@ class User extends Authenticatable
 
     public function isManager(): bool
     {
-        return in_array($this->role, ['admin', 'manager']);
+        return $this->role === 'admin';
     }
 
     public function isAdmin(): bool
     {
-        return in_array($this->role, ['admin', 'manager']);
+        return $this->role === 'admin';
     }
 
     public function isMember(): bool
@@ -162,7 +162,19 @@ class User extends Authenticatable
 
     public function unpaidFinesTotal(): float
     {
-        return (float) $this->borrows()->where('fine_paid', false)->where('fine_waived', false)->where('fine_amount', '>', 0)->sum('fine_amount');
+        $borrows = $this->borrows()
+            ->where('fine_waived', false)
+            ->where(function ($q) {
+                $q->where(function ($sq) {
+                    $sq->where('fine_paid', false)->where('fine_amount', '>', 0);
+                })->orWhere(function ($sq) {
+                    $sq->whereNull('return_date')
+                       ->where('due_date', '<', \Carbon\Carbon::today());
+                });
+            })
+            ->get();
+
+        return round((float) $borrows->sum(fn (Borrow $b) => $b->unpaidAmount()), 2);
     }
 
     public function isStudent(): bool
@@ -244,5 +256,26 @@ class User extends Authenticatable
             return ['allowed' => false, 'reason' => __('Patron has reached their maximum quota limit of :limit books.', ['limit' => $this->maxAllowedLoans()])];
         }
         return ['allowed' => true, 'reason' => ''];
+    }
+
+    public function savedBooks(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(SavedBook::class);
+    }
+
+    public function savedBookItems(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongsToMany(Book::class, 'saved_books')->withTimestamps();
+    }
+
+    public function readingHistories(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(ReadingHistory::class)->orderBy('last_read_at', 'desc');
+    }
+
+    public function hasSavedBook(int|Book $book): bool
+    {
+        $bookId = $book instanceof Book ? $book->id : $book;
+        return $this->savedBooks()->where('book_id', $bookId)->exists();
     }
 }

@@ -31,7 +31,7 @@
             @if($layoutUser?->isSuperAdmin())
                 <a href="{{ route('backups.index') }}" 
                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/70 font-bold text-xs shadow-xs transition-all">
-                    <span>💾</span>
+                    <x-icon name="database" class="w-4 h-4 shrink-0" />
                     <span>{{ __('Manage Drive D Backups') }}</span>
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                 </a>
@@ -91,7 +91,8 @@
                 <div class="lg:col-span-2 bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-xs">
                     <div class="border-b border-slate-100 pb-4 mb-6">
                         <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                            <span>🏛️ {{ __('Library Profile & Contact Info') }}</span>
+                            <x-icon name="building" class="w-5 h-5 text-[#1E3A8A] shrink-0" />
+                            <span>{{ __('Library Profile & Contact Info') }}</span>
                         </h2>
                         <p class="text-xs text-slate-500 mt-0.5">
                             {{ __('Official library name, campus location, opening hours, and contact details.') }}
@@ -215,21 +216,21 @@
 
                             <div class="mt-6 space-y-2.5 text-xs text-blue-100">
                                 <div class="flex items-start gap-2">
-                                    <span class="opacity-75">📍</span>
+                                    <span class="opacity-75 mt-0.5"><x-icon name="pin" class="w-3.5 h-3.5" /></span>
                                     <span class="text-[11px] leading-relaxed">
                                         {{ app()->getLocale() === 'km' && !empty($settings['general']['library_address_km']) ? $settings['general']['library_address_km'] : ($settings['general']['library_address'] ?? 'Phnom Penh, Cambodia') }}
                                     </span>
                                 </div>
                                 <div class="flex items-center gap-2">
-                                    <span class="opacity-75">📞</span>
+                                    <span class="opacity-75"><x-icon name="phone" class="w-3.5 h-3.5" /></span>
                                     <span class="font-mono text-[11px]">{{ $settings['general']['library_phone'] ?? '012 889 900' }}</span>
                                 </div>
                                 <div class="flex items-center gap-2">
-                                    <span class="opacity-75">✉️</span>
+                                    <span class="opacity-75"><x-icon name="mail" class="w-3.5 h-3.5" /></span>
                                     <span class="font-mono text-[11px]">{{ $settings['general']['library_email'] ?? 'contact@elibrary.edu.kh' }}</span>
                                 </div>
                                 <div class="flex items-center gap-2">
-                                    <span class="opacity-75">🕒</span>
+                                    <span class="opacity-75"><x-icon name="clock" class="w-3.5 h-3.5" /></span>
                                     <span class="text-[11px]">
                                         {{ app()->getLocale() === 'km' && !empty($settings['general']['library_hours_km']) ? $settings['general']['library_hours_km'] : ($settings['general']['library_hours'] ?? 'Mon - Fri: 7:30 - 18:00') }}
                                     </span>
@@ -239,8 +240,8 @@
 
                         <div class="pt-4 border-t border-white/15 flex items-center justify-between text-[11px] text-blue-200">
                             <span>{{ __('Live Badge Preview') }}</span>
-                            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-400/30">
-                                ✓ {{ __('Online Catalog') }}
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-400/30">
+                                <x-icon name="check" class="w-3 h-3 shrink-0" /> {{ __('Online Catalog') }}
                             </span>
                         </div>
                     </div>
@@ -264,25 +265,21 @@
         <!-- ========================================================================= -->
         <div x-show="activeTab === 'users'" class="space-y-6">
             <!-- Summary KPI metrics -->
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3.5">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
                 <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-xs">
                     <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">{{ __('Total Accounts') }}</span>
                     <p class="text-2xl font-extrabold text-slate-800 mt-1">{{ number_format($roleCounts['total']) }}</p>
                 </div>
                 <div class="bg-white rounded-2xl p-4 border border-indigo-100 shadow-xs">
-                    <span class="text-[11px] font-bold text-indigo-500 uppercase tracking-wider">👑 {{ __('Super Admins') }}</span>
+                    <span class="text-[11px] font-bold text-indigo-500 uppercase tracking-wider inline-flex items-center gap-1"><x-icon name="crown" class="w-3.5 h-3.5 shrink-0" /> {{ __('Super Admins') }}</span>
                     <p class="text-2xl font-extrabold text-indigo-700 mt-1">{{ number_format($roleCounts['admin']) }}</p>
                 </div>
-                <div class="bg-white rounded-2xl p-4 border border-blue-100 shadow-xs">
-                    <span class="text-[11px] font-bold text-blue-500 uppercase tracking-wider">👔 {{ __('Managers') }}</span>
-                    <p class="text-2xl font-extrabold text-[#1E3A8A] mt-1">{{ number_format($roleCounts['manager'] ?? 0) }}</p>
-                </div>
                 <div class="bg-white rounded-2xl p-4 border border-emerald-100 shadow-xs">
-                    <span class="text-[11px] font-bold text-emerald-500 uppercase tracking-wider">🎓 {{ __('Members') }}</span>
+                    <span class="text-[11px] font-bold text-emerald-500 uppercase tracking-wider inline-flex items-center gap-1"><x-icon name="academic-cap" class="w-3.5 h-3.5 shrink-0" /> {{ __('Members') }}</span>
                     <p class="text-2xl font-extrabold text-[#10B981] mt-1">{{ number_format($roleCounts['member']) }}</p>
                 </div>
-                <div class="bg-white rounded-2xl p-4 border border-rose-100 shadow-xs col-span-2 sm:col-span-1">
-                    <span class="text-[11px] font-bold text-rose-600 uppercase tracking-wider">🚫 {{ __('Suspended') }}</span>
+                <div class="bg-white rounded-2xl p-4 border border-rose-100 shadow-xs">
+                    <span class="text-[11px] font-bold text-rose-600 uppercase tracking-wider inline-flex items-center gap-1"><x-icon name="ban" class="w-3.5 h-3.5 shrink-0" /> {{ __('Suspended') }}</span>
                     <p class="text-2xl font-extrabold text-[#EF4444] mt-1">{{ number_format($roleCounts['suspended']) }}</p>
                 </div>
             </div>
@@ -293,7 +290,8 @@
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
                     <div>
                         <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                            <span>👥 {{ __('User & Role Directory') }}</span>
+                            <x-icon name="users" class="w-5 h-5 text-[#1E3A8A] shrink-0" />
+                            <span>{{ __('User & Role Directory') }}</span>
                         </h2>
                         <p class="text-xs text-slate-500 mt-0.5">
                             {{ __('Manage user accounts, assign administrative roles, and inspect permission privileges.') }}
@@ -329,18 +327,17 @@
                         <select name="role_filter" onchange="this.form.submit()" 
                                 class="px-3 py-2 rounded-xl border border-slate-200 text-slate-700 bg-white font-medium outline-none">
                             <option value="all" {{ request('role_filter') === 'all' ? 'selected' : '' }}>{{ __('All Roles') }}</option>
-                            <option value="admin" {{ request('role_filter') === 'admin' ? 'selected' : '' }}>👑 {{ __('Super Admin') }}</option>
-                            <option value="manager" {{ request('role_filter') === 'manager' ? 'selected' : '' }}>👔 {{ __('Manager') }}</option>
-                            <option value="member" {{ request('role_filter') === 'member' ? 'selected' : '' }}>🎓 {{ __('Member') }}</option>
+                            <option value="admin" {{ request('role_filter') === 'admin' ? 'selected' : '' }}>{{ __('Super Admin') }}</option>
+                            <option value="member" {{ request('role_filter') === 'member' ? 'selected' : '' }}>{{ __('Member') }}</option>
                         </select>
 
                         <select name="status_filter" onchange="this.form.submit()" 
                                 class="px-3 py-2 rounded-xl border border-slate-200 text-slate-700 bg-white font-medium outline-none">
                             <option value="all" {{ request('status_filter') === 'all' || !request('status_filter') ? 'selected' : '' }}>{{ __('All Status') }}</option>
-                            <option value="Active" {{ request('status_filter') === 'Active' ? 'selected' : '' }}>🟢 {{ __('Active') }}</option>
-                            <option value="Temporary" {{ request('status_filter') === 'Temporary' ? 'selected' : '' }}>🟡 {{ __('Temporary') }}</option>
-                            <option value="Suspended" {{ request('status_filter') === 'Suspended' ? 'selected' : '' }}>🔴 {{ __('Suspended') }}</option>
-                            <option value="pending_login" {{ request('status_filter') === 'pending_login' ? 'selected' : '' }}>⏳ {{ app()->getLocale() === 'km' ? 'គណនីមិនទាន់ Login (' . ($roleCounts['pending_login'] ?? 0) . ')' : 'Pending First Login (' . ($roleCounts['pending_login'] ?? 0) . ')' }}</option>
+                            <option value="Active" {{ request('status_filter') === 'Active' ? 'selected' : '' }}>{{ __('Active') }}</option>
+                            <option value="Temporary" {{ request('status_filter') === 'Temporary' ? 'selected' : '' }}>{{ __('Temporary') }}</option>
+                            <option value="Suspended" {{ request('status_filter') === 'Suspended' ? 'selected' : '' }}>{{ __('Suspended') }}</option>
+                            <option value="pending_login" {{ request('status_filter') === 'pending_login' ? 'selected' : '' }}>{{ app()->getLocale() === 'km' ? 'គណនីមិនទាន់ Login (' . ($roleCounts['pending_login'] ?? 0) . ')' : 'Pending First Login (' . ($roleCounts['pending_login'] ?? 0) . ')' }}</option>
                         </select>
 
                         @if(request('search_user') || request('role_filter') || request('status_filter'))
@@ -389,15 +386,11 @@
                                     <td class="py-3.5 px-4">
                                         @if($patron->role === 'admin')
                                             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/60">
-                                                👑 {{ __('Super Admin') }}
-                                            </span>
-                                        @elseif($patron->role === 'manager')
-                                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-blue-50 text-[#1E3A8A] border border-blue-200/60">
-                                                👔 {{ __('Manager') }}
+                                                <x-icon name="crown" class="w-3.5 h-3.5 shrink-0" /> {{ __('Super Admin') }}
                                             </span>
                                         @else
                                             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/60">
-                                                🎓 {{ __('Member') }}
+                                                <x-icon name="academic-cap" class="w-3.5 h-3.5 shrink-0" /> {{ __('Member') }}
                                             </span>
                                         @endif
                                     </td>
@@ -441,8 +434,8 @@
                                                 {{ __('Change Role') }}
                                             </button>
                                             @if($patron->role === 'admin')
-                                                <span class="p-1 text-slate-400 cursor-not-allowed" title="{{ __('Super Admin is strictly protected from deletion') }}">
-                                                    🔒
+                                                <span class="p-1 text-slate-400 cursor-not-allowed inline-flex" title="{{ __('Super Admin is strictly protected from deletion') }}">
+                                                    <x-icon name="lock" class="w-4 h-4" />
                                                 </span>
                                             @else
                                                 <form action="{{ route('settings.users.delete', $patron) }}" method="POST" class="inline" onsubmit="return confirm('{{ __('Are you sure you want to permanently delete user :name?', ['name' => $patron->name]) }}');">
@@ -476,7 +469,8 @@
                 <div class="pt-8 border-t border-slate-100">
                     <div class="mb-4">
                         <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
-                            <span>🛡️ {{ __('Role Permissions Matrix') }}</span>
+                            <x-icon name="shield-check" class="w-5 h-5 text-[#1E3A8A] shrink-0" />
+                            <span>{{ __('Role Permissions Matrix') }}</span>
                         </h3>
                         <p class="text-xs text-slate-500 mt-0.5">
                             {{ __('Detailed capability matrix across roles in the library system.') }}
@@ -488,9 +482,8 @@
                             <thead>
                                 <tr class="bg-slate-50/80 border-b border-slate-100 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
                                     <th class="py-3 px-4">{{ __('Module / Capability') }}</th>
-                                    <th class="py-3 px-4 text-center">👑 {{ __('Super Admin') }}</th>
-                                    <th class="py-3 px-4 text-center">👔 {{ __('Manager') }}</th>
-                                    <th class="py-3 px-4 text-center">🎓 {{ __('Member') }}</th>
+                                    <th class="py-3 px-4 text-center"><span class="inline-flex items-center justify-center gap-1"><x-icon name="crown" class="w-3.5 h-3.5 text-indigo-600 shrink-0" /> {{ __('Super Admin') }}</span></th>
+                                    <th class="py-3 px-4 text-center"><span class="inline-flex items-center justify-center gap-1"><x-icon name="academic-cap" class="w-3.5 h-3.5 text-emerald-600 shrink-0" /> {{ __('Member') }}</span></th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-100 text-xs">
@@ -505,18 +498,11 @@
                                             </p>
                                         </td>
                                         <td class="py-3 px-4 text-center">
-                                            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">✓</span>
-                                        </td>
-                                        <td class="py-3 px-4 text-center">
-                                            @if(($perm['manager'] ?? false) === true)
-                                                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">✓</span>
-                                            @else
-                                                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-400 text-xs">-</span>
-                                            @endif
+                                            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs"><x-icon name="check" class="w-3.5 h-3.5" /></span>
                                         </td>
                                         <td class="py-3 px-4 text-center">
                                             @if($perm['member'] === true)
-                                                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">✓</span>
+                                                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs"><x-icon name="check" class="w-3.5 h-3.5" /></span>
                                             @elseif($perm['member'] === false)
                                                 <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-400 text-xs">-</span>
                                             @else
@@ -539,7 +525,8 @@
             <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-xs max-w-3xl">
                 <div class="border-b border-slate-100 pb-4 mb-6">
                     <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                        <span>🔔 {{ __('Alerts & Notifications') }}</span>
+                        <x-icon name="bell" class="w-5 h-5 text-[#1E3A8A] shrink-0" />
+                        <span>{{ __('Alerts & Notifications') }}</span>
                     </h2>
                     <p class="text-xs text-slate-500 mt-0.5">
                         {{ __('Configure automatic overdue reminders, email notices, and broadcast banners.') }}
@@ -640,7 +627,8 @@
                     <div class="pt-6 border-t border-slate-100 space-y-4">
                         <div>
                             <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
-                                <span>📢 {{ __('Broadcast Announcement Banner') }}</span>
+                                <x-icon name="megaphone" class="w-4 h-4 text-[#1E3A8A] shrink-0" />
+                                <span>{{ __('Broadcast Announcement Banner') }}</span>
                             </h3>
                             <p class="text-xs text-slate-500 mt-0.5">
                                 {{ __('Display general notice to all members and students on their portal dashboard.') }}
@@ -687,7 +675,8 @@
             <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-xs max-w-4xl">
                 <div class="border-b border-slate-100 pb-4 mb-6">
                     <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                        <span>⚖️ {{ __('Circulation Policies & Rules') }}</span>
+                        <x-icon name="scale" class="w-5 h-5 text-[#1E3A8A] shrink-0" />
+                        <span>{{ __('Circulation Policies & Rules') }}</span>
                     </h2>
                     <p class="text-xs text-slate-500 mt-0.5">
                         {{ __('Configure loan periods, concurrent borrowing limits, fines, and hold windows.') }}
@@ -779,8 +768,8 @@
                             </div>
                             <select name="default_language" 
                                     class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 bg-white outline-none">
-                                <option value="km" {{ ($settings['system']['default_language'] ?? 'km') === 'km' ? 'selected' : '' }}>🇰🇭 ភាសាខ្មែរ (Khmer)</option>
-                                <option value="en" {{ ($settings['system']['default_language'] ?? 'km') === 'en' ? 'selected' : '' }}>🇬🇧 English</option>
+                                <option value="km" {{ ($settings['system']['default_language'] ?? 'km') === 'km' ? 'selected' : '' }}>ភាសាខ្មែរ (Khmer)</option>
+                                <option value="en" {{ ($settings['system']['default_language'] ?? 'km') === 'en' ? 'selected' : '' }}>English</option>
                             </select>
                         </div>
 
@@ -840,10 +829,11 @@
                  @click.away="addUserModalOpen = false">
                 <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                     <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
-                        <span>👤 {{ __('Create New Staff Account') }}</span>
+                        <x-icon name="user" class="w-5 h-5 text-[#1E3A8A] shrink-0" />
+                        <span>{{ __('Create New Staff Account') }}</span>
                     </h3>
                     <button @click="addUserModalOpen = false" class="text-slate-400 hover:text-slate-600 p-1">
-                        ✕
+                        <x-icon name="x-mark" class="w-4 h-4" />
                     </button>
                 </div>
 
@@ -869,11 +859,10 @@
                         <div>
                             <label class="block text-xs font-bold text-slate-700 uppercase mb-1">{{ __('Role Privilege') }} *</label>
                             <select name="role" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:ring-2 focus:ring-[#1E3A8A]/20">
-                                <option value="manager">👔 {{ __('Manager (ប្រធានបណ្ណាល័យ)') }}</option>
                                 @if($layoutUser?->isSuperAdmin())
-                                    <option value="admin">👑 {{ __('Super Admin (អភិបាលប្រព័ន្ធ)') }}</option>
+                                    <option value="admin">{{ __('Super Admin (អភិបាលប្រព័ន្ធ)') }}</option>
                                 @endif
-                                <option value="member">🎓 {{ __('Member (សមាជិក)') }}</option>
+                                <option value="member" selected>{{ __('Member (សមាជិក)') }}</option>
                             </select>
                         </div>
                         <div>
@@ -894,9 +883,9 @@
                         <div>
                             <label class="block text-xs font-bold text-slate-700 uppercase mb-1">{{ __('Account Status') }} *</label>
                             <select name="status" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:ring-2 focus:ring-[#1E3A8A]/20">
-                                <option value="Active">🟢 {{ __('Active') }}</option>
-                                <option value="Temporary">🟡 {{ __('Temporary') }}</option>
-                                <option value="Suspended">🔴 {{ __('Suspended') }}</option>
+                                <option value="Active">{{ __('Active') }}</option>
+                                <option value="Temporary">{{ __('Temporary') }}</option>
+                                <option value="Suspended">{{ __('Suspended') }}</option>
                             </select>
                         </div>
                     </div>
@@ -929,10 +918,11 @@
                  @click.away="editUserModalOpen = false">
                 <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                     <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
-                        <span>⚙️ {{ __('Update Role') }} - <span x-text="editingUser.name"></span></span>
+                        <x-icon name="cog" class="w-5 h-5 text-[#1E3A8A] shrink-0" />
+                        <span>{{ __('Update Role') }} - <span x-text="editingUser.name"></span></span>
                     </h3>
                     <button @click="editUserModalOpen = false" class="text-slate-400 hover:text-slate-600 p-1">
-                        ✕
+                        <x-icon name="x-mark" class="w-4 h-4" />
                     </button>
                 </div>
 
@@ -942,7 +932,7 @@
                     <!-- Super Admin Protection Notice -->
                     <template x-if="editingUser.role === 'admin' && !{{ $layoutUser?->isSuperAdmin() ? 'true' : 'false' }}">
                         <div class="p-3.5 bg-amber-50 rounded-2xl border border-amber-200 text-xs text-amber-900 flex items-center gap-2">
-                            <span class="text-base">🔒</span>
+                            <x-icon name="lock" class="w-4 h-4 text-amber-700 shrink-0" />
                             <span>{{ __('Super Admin accounts are strictly protected and cannot be modified by Manager.') }}</span>
                         </div>
                     </template>
@@ -951,19 +941,18 @@
                         <label class="block text-xs font-bold text-slate-700 uppercase mb-1">{{ __('Assigned Role') }} *</label>
                         <select name="role" x-model="editingUser.role" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:ring-2 focus:ring-[#1E3A8A]/20">
                             @if($layoutUser?->isSuperAdmin())
-                                <option value="admin">👑 {{ __('Super Admin') }}</option>
+                                <option value="admin">{{ __('Super Admin') }}</option>
                             @endif
-                            <option value="manager">👔 {{ __('Manager') }}</option>
-                            <option value="member">🎓 {{ __('Member') }}</option>
+                            <option value="member">{{ __('Member') }}</option>
                         </select>
                     </div>
 
                     <div x-show="editingUser.role !== 'admin' || {{ $layoutUser?->isSuperAdmin() ? 'true' : 'false' }}">
                         <label class="block text-xs font-bold text-slate-700 uppercase mb-1">{{ __('Account Status') }} *</label>
                         <select name="status" x-model="editingUser.status" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:ring-2 focus:ring-[#1E3A8A]/20">
-                            <option value="Active">🟢 {{ __('Active') }}</option>
-                            <option value="Temporary">🟡 {{ __('Temporary') }}</option>
-                            <option value="Suspended">🔴 {{ __('Suspended') }}</option>
+                            <option value="Active">{{ __('Active') }}</option>
+                            <option value="Temporary">{{ __('Temporary') }}</option>
+                            <option value="Suspended">{{ __('Suspended') }}</option>
                         </select>
                     </div>
 
@@ -998,22 +987,26 @@
             <button @click="activeTab = 'card'" 
                     :class="activeTab === 'card' ? 'bg-[#1E3A8A] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
                     class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">
-                <span>🪪 {{ __('Digital Membership Card') }}</span>
+                <x-icon name="badge-card" class="w-4 h-4 shrink-0" />
+                <span>{{ __('Digital Membership Card') }}</span>
             </button>
             <button @click="activeTab = 'profile'" 
                     :class="activeTab === 'profile' ? 'bg-[#1E3A8A] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
                     class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">
-                <span>👤 {{ __('Personal Account Information') }}</span>
+                <x-icon name="user" class="w-4 h-4 shrink-0" />
+                <span>{{ __('Personal Account Information') }}</span>
             </button>
             <button @click="activeTab = 'password'" 
                     :class="activeTab === 'password' ? 'bg-[#1E3A8A] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
                     class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">
-                <span>🔒 {{ __('Change Password') }}</span>
+                <x-icon name="lock" class="w-4 h-4 shrink-0" />
+                <span>{{ __('Change Password') }}</span>
             </button>
             <button @click="activeTab = 'preferences'" 
                     :class="activeTab === 'preferences' ? 'bg-[#1E3A8A] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
                     class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">
-                <span>⚙️ {{ __('Personal Settings & Preferences') }}</span>
+                <x-icon name="cog" class="w-4 h-4 shrink-0" />
+                <span>{{ __('Personal Settings & Preferences') }}</span>
             </button>
         </div>
 
@@ -1027,7 +1020,7 @@
                     <div class="flex items-center justify-between relative z-10">
                         <div class="flex items-center gap-3">
                             <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center font-bold text-white shadow-md">
-                                🏛️
+                                <x-icon name="building" class="w-5 h-5" />
                             </div>
                             <div>
                                 <h3 class="font-black tracking-tight text-lg">
@@ -1049,15 +1042,16 @@
                             <div>
                                 <h4 class="text-xl font-bold text-white">{{ $user?->name }}</h4>
                                 <p class="text-xs text-blue-200">{{ $user?->email }}</p>
-                                <span class="inline-block mt-1 text-[11px] px-2.5 py-0.5 rounded-md bg-white/15 font-semibold text-white">
-                                    🎓 {{ __($user?->member_type ?? 'Member') }}
+                                <span class="inline-flex items-center gap-1 mt-1 text-[11px] px-2.5 py-0.5 rounded-md bg-white/15 font-semibold text-white">
+                                    <x-icon name="academic-cap" class="w-3.5 h-3.5 shrink-0" /> {{ __($user?->member_type ?? 'Member') }}
                                 </span>
                             </div>
                         </div>
 
                         <button @click="activeTab = 'profile'" 
                                 class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/20 hover:bg-white/30 text-white backdrop-blur-md transition-all">
-                            <span>✏️ {{ __('Edit Profile') }}</span>
+                            <x-icon name="edit" class="w-3.5 h-3.5 shrink-0" />
+                            <span>{{ __('Edit Profile') }}</span>
                         </button>
                     </div>
 
@@ -1081,17 +1075,17 @@
 
                     <div class="space-y-3 text-xs">
                         <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                            <span class="font-bold text-slate-700 block mb-0.5">📚 {{ __('Borrowing Quota') }}</span>
+                            <span class="font-bold text-slate-700 flex items-center gap-1.5 mb-0.5"><x-icon name="books" class="w-4 h-4 text-indigo-600 shrink-0" /> {{ __('Borrowing Quota') }}</span>
                             <span class="text-slate-500">{{ __('Max') }} {{ $settings['system']['max_books_student'] ?? 3 }} {{ __('books concurrent') }}</span>
                         </div>
 
                         <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                            <span class="font-bold text-slate-700 block mb-0.5">⏳ {{ __('Loan Period Window') }}</span>
+                            <span class="font-bold text-slate-700 flex items-center gap-1.5 mb-0.5"><x-icon name="clock" class="w-4 h-4 text-blue-600 shrink-0" /> {{ __('Loan Period Window') }}</span>
                             <span class="text-slate-500">{{ $settings['system']['standard_loan_days'] ?? 14 }} {{ __('Days per checkout') }}</span>
                         </div>
 
                         <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                            <span class="font-bold text-slate-700 block mb-0.5">⚠️ {{ __('Overdue Policy') }}</span>
+                            <span class="font-bold text-slate-700 flex items-center gap-1.5 mb-0.5"><x-icon name="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0" /> {{ __('Overdue Policy') }}</span>
                             <span class="text-slate-500">${{ $settings['system']['daily_fine_rate'] ?? '0.50' }} {{ __('per day after grace period') }}</span>
                         </div>
                     </div>

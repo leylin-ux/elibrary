@@ -227,10 +227,10 @@ class ReportController extends Controller
 
         for ($m = 1; $m <= 12; $m++) {
             $monthBorrows = Borrow::whereYear('borrow_date', $selectedYear)->whereMonth('borrow_date', $m)->get();
-            $collected = (float) $monthBorrows->where('fine_paid', true)->where('fine_waived', false)->sum('fine_amount');
+            $collected = (float) $monthBorrows->where('fine_paid', true)->where('fine_waived', false)->where('fine_amount', '>', 0)->sum('fine_amount');
             $waivedCount = Borrow::where('fine_waived', true)->whereYear('updated_at', $selectedYear)->whereMonth('updated_at', $m)->count();
             $waivedAmount = $waivedCount * 2.00; // estimated $2 per waived case
-            $pending = (float) $monthBorrows->where('fine_paid', false)->where('fine_waived', false)->sum('fine_amount');
+            $pending = round((float) $monthBorrows->sum(fn (Borrow $b) => $b->unpaidAmount()), 2);
 
             $monthlyFinesData[] = [
                 'month' => $standardMonthLabels[$m - 1],
@@ -249,6 +249,21 @@ class ReportController extends Controller
             $totalPendingFinesYear += $pending;
         }
 
+        // Grand total of ALL unpaid fines (recorded unpaid + active accrued overdue across all years)
+        $allPotentiallyUnpaid = Borrow::where('fine_waived', false)
+            ->where(function ($q) {
+                $q->where(function ($sq) {
+                    $sq->where('fine_paid', false)->where('fine_amount', '>', 0);
+                })->orWhere(function ($sq) {
+                    $sq->whereNull('return_date')
+                       ->where('due_date', '<', Carbon::today());
+                });
+            })
+            ->get();
+
+        $totalAllUnpaidFines = round((float) $allPotentiallyUnpaid->sum(fn (Borrow $b) => $b->unpaidAmount()), 2);
+        $totalUnpaidCasesCount = $allPotentiallyUnpaid->filter(fn (Borrow $b) => $b->unpaidAmount() > 0)->count();
+
         // 6. Feature 4: Overdue & Lost Books Report (របាយការណ៍សៀវភៅហួសកំណត់ និងសៀវភៅបាត់បង់)
         $overdueBorrows = Borrow::with(['user', 'book.category', 'waivedBy'])
             ->where(function ($q) {
@@ -263,11 +278,12 @@ class ReportController extends Controller
 
         $totalEstimatedFines = 0;
         foreach ($overdueBorrows as $item) {
-            $daysLate = Carbon::today()->diffInDays(Carbon::parse($item->due_date));
+            $daysLate = $item->daysOverdue();
             $item->days_overdue = $daysLate;
-            $item->calculated_fine = max((float)$item->fine_amount, $daysLate * 0.50);
+            $item->calculated_fine = max(max(0.0, (float) $item->fine_amount), round($daysLate * 0.50, 2));
             $totalEstimatedFines += $item->calculated_fine;
         }
+        $totalEstimatedFines = round($totalEstimatedFines, 2);
 
         // Lost or Zero Available Books
         $lostBooks = Book::with('category')
@@ -376,6 +392,8 @@ class ReportController extends Controller
             'totalCollectedFinesYear',
             'totalWaivedFinesYear',
             'totalPendingFinesYear',
+            'totalAllUnpaidFines',
+            'totalUnpaidCasesCount',
             'overdueBorrows',
             'lostBooks',
             'totalEstimatedFines',
@@ -418,8 +436,8 @@ class ReportController extends Controller
                     ->get();
 
                 foreach ($overdues as $idx => $row) {
-                    $daysLate = Carbon::today()->diffInDays(Carbon::parse($row->due_date));
-                    $fine = max((float)$row->fine_amount, $daysLate * 0.50);
+                    $daysLate = $row->daysOverdue();
+                    $fine = max(max(0.0, (float) $row->fine_amount), round($daysLate * 0.50, 2));
                     fputcsv($handle, [
                         $idx + 1,
                         $row->user->name ?? 'N/A',
@@ -442,10 +460,10 @@ class ReportController extends Controller
                 $monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
                 for ($m = 1; $m <= 12; $m++) {
                     $monthBorrows = Borrow::whereYear('borrow_date', $year)->whereMonth('borrow_date', $m)->get();
-                    $collected = (float) $monthBorrows->where('fine_paid', true)->where('fine_waived', false)->sum('fine_amount');
+                    $collected = (float) $monthBorrows->where('fine_paid', true)->where('fine_waived', false)->where('fine_amount', '>', 0)->sum('fine_amount');
                     $waivedCount = Borrow::where('fine_waived', true)->whereYear('updated_at', $year)->whereMonth('updated_at', $m)->count();
                     $waivedAmount = $waivedCount * 2.00;
-                    $pending = (float) $monthBorrows->where('fine_paid', false)->where('fine_waived', false)->sum('fine_amount');
+                    $pending = round((float) $monthBorrows->sum(fn (Borrow $b) => $b->unpaidAmount()), 2);
 
                     fputcsv($handle, [
                         $monthNames[$m - 1],
