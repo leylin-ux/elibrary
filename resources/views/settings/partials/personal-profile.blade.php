@@ -67,8 +67,6 @@
                 <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-bold bg-white border border-blue-200/60 text-slate-800">
                     @if($user->role === 'admin')
                         <x-icon name="crown" class="w-4 h-4 text-amber-500 shrink-0" /> {{ __('Administrator') }}
-                    @elseif($user->role === 'librarian')
-                        <x-icon name="books" class="w-4 h-4 text-indigo-600 shrink-0" /> {{ __('Librarian') }}
                     @else
                         <x-icon name="academic-cap" class="w-4 h-4 text-emerald-600 shrink-0" /> {{ __($user->member_type ?? 'Member') }}
                     @endif

@@ -929,20 +929,10 @@
                 <form :action="'{{ url('settings/users') }}/' + editingUser.id + '/role'" method="POST" class="space-y-4">
                     @csrf
 
-                    <!-- Super Admin Protection Notice -->
-                    <template x-if="editingUser.role === 'admin' && !{{ $layoutUser?->isSuperAdmin() ? 'true' : 'false' }}">
-                        <div class="p-3.5 bg-amber-50 rounded-2xl border border-amber-200 text-xs text-amber-900 flex items-center gap-2">
-                            <x-icon name="lock" class="w-4 h-4 text-amber-700 shrink-0" />
-                            <span>{{ __('Super Admin accounts are strictly protected and cannot be modified by Manager.') }}</span>
-                        </div>
-                    </template>
-
-                    <div x-show="editingUser.role !== 'admin' || {{ $layoutUser?->isSuperAdmin() ? 'true' : 'false' }}">
+                    <div>
                         <label class="block text-xs font-bold text-slate-700 uppercase mb-1">{{ __('Assigned Role') }} *</label>
                         <select name="role" x-model="editingUser.role" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:ring-2 focus:ring-[#1E3A8A]/20">
-                            @if($layoutUser?->isSuperAdmin())
-                                <option value="admin">{{ __('Super Admin') }}</option>
-                            @endif
+                            <option value="admin">{{ __('Super Admin') }}</option>
                             <option value="member">{{ __('Member') }}</option>
                         </select>
                     </div>
