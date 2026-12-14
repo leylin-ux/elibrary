@@ -18,13 +18,14 @@ class EnsureAdmin
         $user = $request->user();
 
         if (! $user) {
-            $admin = \App\Models\User::where('role', 'admin')->first();
-            if ($admin) {
-                \Illuminate\Support\Facades\Auth::login($admin);
-                $user = $admin;
-            } else {
-                return redirect()->route('login')->with('error', __('Please sign in to continue.'));
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => __('Please sign in to continue.'),
+                ], 401);
             }
+
+            return redirect()->route('login')->with('error', __('Please sign in to continue.'));
         }
 
         if (! $user->isAdmin()) {

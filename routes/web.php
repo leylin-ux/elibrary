@@ -22,15 +22,14 @@ Route::get('/lang/{locale}', function ($locale) {
     return back();
 })->name('lang.switch');
 
-// Role Switcher for seamless demo testing (3 Roles: Super Admin, Manager, Member)
+// Role Switcher for seamless demo testing (2 Official Roles: Super Admin, Member)
 Route::get('/switch-role/{role}', function ($role) {
-    if (in_array($role, ['admin', 'manager', 'member'])) {
+    if (in_array($role, ['admin', 'member'])) {
         $targetUser = User::where('role', $role)->first();
         if ($targetUser) {
             Auth::login($targetUser);
             $roleLabel = match ($role) {
                 'admin' => 'Super Admin',
-                'manager' => 'Manager (ប្រធានបណ្ណាល័យ)',
                 default => 'Member (សមាជិក)',
             };
             return back()->with('success', __('Switched active profile to :role (:name)', ['role' => $roleLabel, 'name' => $targetUser->name]));

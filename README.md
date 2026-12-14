@@ -58,40 +58,45 @@
 
 ### 1. 📚 Digital & Physical Catalog Management
 * **Dual Format Support**: Manage physical printed books and digital E-Books (PDFs).
-* **In-Browser PDF Reader**: Responsive, full-screen document reader with zoom, page navigation, and security controls.
+* **In-Browser PDF Reader & Offline Download**: Responsive, full-screen document reader with zoom, page navigation, download tracking, and offline PDF saving on Android.
 * **Automatic Cover Extraction**: Auto-extract high-quality cover thumbnails directly from uploaded PDF front pages.
-* **Academic Discipline Showcases**: Categorization by faculty, major, and target academic year (Year 1 to Year 4).
+* **Academic Discipline Showcases**: Categorization by faculty, major, and target academic year (Year 1 to Year 4 + General).
 * **Curated Academic Bundles**: Group relevant textbooks, syllabi, and lecture materials into unified bundles.
 * **Interactive Carousel & Quick Search**: Real-time slide-over filter drawer with live search, discipline pills, and view/download tracking.
 
 ### 2. 🔄 Circulation & Reservation Engine
 * **Fast Patron Checkout / Return**: Check out books via Student Card ID, Barcode, or Patron Search.
-* **Automated Overdue Fines**: Real-time calculation of late fines ($0.50/day or custom configurable rate).
-* **Fine Settle & Waive System**: Librarians can settle paid fines or administratively waive fees with audit justification.
-* **Self-Service Book Reservations**: Students can queue for checked-out books; staff can review, approve, or fulfill reservations.
+* **Automated Overdue Fines**: Real-time calculation of late fines (custom configurable KHR/USD daily rate).
+* **Fine Settle & Waive System**: Super Admins can settle paid fines or administratively waive fees with audit justification.
+* **Self-Service Book Reservations**: Students can queue for available physical books; when physical stock reaches 0, the system clearly notifies them while keeping online PDF reading & download available.
 
 ### 3. 👥 Patron & Member Directory
 * **Tiered Member Types**:
   * **Students**: Enrolled university students with academic year and major tracking.
   * **Lecturers / Faculty**: VIP patron quota (up to 10 books simultaneously).
-  * **General Public Patrons**: Community memberships with customizable subscription periods and fee management.
-* **Privacy Protection**: Unlogged students remain protected from public listings until initial activation.
-* **Dual Login Authentication**: Sign in via Email/Password or Student Card ID (RFID/Barcode compatible).
+  * **General Public Patrons**: Community memberships with customizable period & quota management.
+* **Privacy Protection**: Pre-imported students remain protected from public directory listings until initial activation.
+* **Dual Login Authentication**: Sign in via Email/Password, Student Card ID, or Google OAuth 2.0.
 
-### 4. 🔐 Security & Role-Based Access Control (RBAC)
-* **Super Admin**: Complete master control (System Settings, Drive D Backups, User Roles, General Configurations).
-* **Manager / Librarian (ប្រធានបណ្ណាល័យ)**: Cataloging, Circulation desk, Patron management, Reservations, and Analytics.
-* **Member / Patron**: Personalized student dashboard, borrow history, reading room, reservations, and profile preferences.
-* **Interactive Role Switcher**: One-click profile switcher in development/demo mode (`/switch-role/admin`, `/switch-role/manager`, `/switch-role/member`).
+### 4. 🔐 Security, Password Recovery & RBAC (2 Official Roles)
+* **Super Admin (`admin`)**: Complete master control (Catalog & PDFs, Circulation & Fines, Members, Reports & Analytics, System Settings, Drive D Backups, User Roles).
+* **Member / Patron (`member`)**: Personalized student/faculty dashboard, borrow history, PDF reading & offline download, reservations, saved books, and profile preferences.
+* **Real Email Password Recovery**: Forgot Password sends both a **6-digit verification OTP** and a **clickable Reset Password link** via SMTP (Gmail App Password supported) across both Web and Android App.
+* **Interactive Role Switcher**: One-click profile switcher in development/demo mode (`/switch-role/admin`, `/switch-role/member`).
 * **Google OAuth 2.0 Integration**: Sign in with official Google accounts.
 
-### 5. 🛡️ Automated Backups & Disaster Recovery
+### 5. 📱 Android Mobile Application & REST API
+* **Full REST API (`/api/*` & `/api/v1/*`)**: Syncs books, academic-year recommendations, loans, reservations, saved books, reading history, notifications, and profile updates.
+* **Offline PDF Downloads**: Members can download allowed E-Book PDFs directly to their device's Downloads folder and track download statistics.
+* **Loans & Reservations Tracking**: Dedicated bottom-navigation tab displaying active physical loans, overdue/unpaid fines summary, and reservation statuses.
+
+### 6. 🛡️ Automated Backups & Disaster Recovery
 * **Drive D Redundancy**: Automatically creates timestamped, compressed ZIP packages combining MySQL SQL dumps and uploaded media.
 * **Scheduled Auto-Backups**: Scheduled daily execution at 00:00 AM (midnight) via Windows Task Scheduler or Laravel Console Worker.
 * **One-Click UI Restore**: Safely rollback and restore database tables directly from the administrative web panel.
 * **Retention Policy**: Automatic pruning of expired backups according to retention settings.
 
-### 6. 📊 Reports, Analytics & Auditing
+### 7. 📊 Reports, Analytics & Auditing
 * **ApexCharts Visual Analytics**: Monthly checkout trends, category distributions, active loans, and overdue statistics.
 * **CSV Export**: Instant export of patron logs, overdue fines, and book transaction records.
 * **System Audit Trail**: Complete activity logging of every circulation event, administrative edit, and system alteration.
@@ -105,18 +110,19 @@
                │                  E-Library Platform                    │
                └───────────────────────────┬────────────────────────────┘
                                            │
-         ┌─────────────────────────────────┼─────────────────────────────────┐
-         ▼                                 ▼                                 ▼
-┌──────────────────┐             ┌──────────────────┐             ┌──────────────────┐
-│   Super Admin    │             │ Library Manager  │             │ Student / Patron │
-│  (គ្រប់គ្រងទូទៅ)   │             │  (ប្រធានបណ្ណាល័យ) │             │     (សមាជិក)     │
-├──────────────────┤             ├──────────────────┤             ├──────────────────┤
-│• System Settings │             │• Book Cataloging │             │• Search & Browse │
-│• Drive D Backups │             │• Circulation Desk│             │• Read Online PDF │
-│• Database Restore│             │• Member Directory│             │• Reserve Books   │
-│• User Roles & RBAC│            │• Approve Reserve │             │• Borrow History  │
-│• Audit Logs & BI │             │• Reports & Fines │             │• Personal Profile│
-└──────────────────┘             └──────────────────┘             └──────────────────┘
+                         ┌─────────────────┴─────────────────┐
+                         ▼                                   ▼
+              ┌────────────────────┐              ┌────────────────────┐
+              │    Super Admin     │              │  Student / Patron  │
+              │ (អភិបាលប្រព័ន្ធ)   │              │     (សមាជិក)       │
+              ├────────────────────┤              ├────────────────────┤
+              │• Book & PDF Catalog│              │• Search & Browse   │
+              │• Circulation Desk  │              │• Read & Save PDF   │
+              │• Member Directory  │              │• Download Offline  │
+              │• Approve Reserve   │              │• Reserve Books     │
+              │• Reports & Fines   │              │• Loans & Fines     │
+              │• System & Backups  │              │• Android App Sync  │
+              └────────────────────┘              └────────────────────┘
 ```
 
 ---
@@ -257,13 +263,12 @@ The seeders provide pre-configured accounts for each role so you can evaluate th
 | Role | Name | Email | Password | Card ID |
 | :--- | :--- | :--- | :--- | :--- |
 | **Super Admin** | Sokha Chan | `admin@elibrary.com` | `password` | `LIB-ADM-001` |
-| **Manager (ប្រធានបណ្ណាល័យ)** | Dara Vichea | `manager@elibrary.com` | `password` | `LIB-MGR-001` |
 | **Student (CS Year 2)** | Vannak Keo | `vannak.keo@student.edu.kh` | `password` | `LIB-2025-010` |
 | **Student (Business Year 3)** | Sreymom Pich | `sreymom.pich@student.edu.kh` | `password` | `LIB-2025-011` |
 | **Faculty / Lecturer** | Dr. Rithy Seng | `rithy.seng@faculty.edu.kh` | `password` | `LIB-2025-002` |
 | **General Public Patron** | Dara Samnang | `dara.samnang@gmail.com` | `password` | `LIB-2025-019` |
 
-> 💡 **Pro-Tip for Testing**: When logged in during development, you can also navigate to `/switch-role/admin`, `/switch-role/manager`, or `/switch-role/member` to test interfaces instantly without entering passwords!
+> 💡 **Pro-Tip for Testing**: When logged in during development, you can also navigate to `/switch-role/admin` or `/switch-role/member` to test interfaces instantly without entering passwords!
 
 ---
 

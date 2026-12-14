@@ -826,16 +826,16 @@ class BorrowController extends Controller
     }
 
     /**
-     * Waive Overdue Fine (សម្រេចលើការលើកលែងពិន័យ - Manager/Super Admin Exclusive)
+     * Waive Overdue Fine (សម្រេចលើការលើកលែងពិន័យ - Super Admin Exclusive)
      */
     public function waiveFine(Request $request, Borrow $borrow)
     {
         $user = Auth::user() ?? User::where('role', 'admin')->first();
         if (!$user || !$user->canWaiveFines()) {
             if ($request->wantsJson() || $request->ajax()) {
-                return response()->json(['success' => false, 'message' => __('មានតែ Manager ឬ Super Admin ទើបមានសិទ្ធិលើកលែងប្រាក់ពិន័យ។')], 403);
+                return response()->json(['success' => false, 'message' => __('មានតែ Super Admin ទើបមានសិទ្ធិលើកលែងប្រាក់ពិន័យ។')], 403);
             }
-            return back()->with('error', __('មានតែ Manager ឬ Super Admin ទើបមានសិទ្ធិលើកលែងប្រាក់ពិន័យ។'));
+            return back()->with('error', __('មានតែ Super Admin ទើបមានសិទ្ធិលើកលែងប្រាក់ពិន័យ។'));
         }
 
         $reason = trim($request->input('reason', ''));
@@ -891,13 +891,13 @@ class BorrowController extends Controller
     }
 
     /**
-     * Force Cancel Reservation (លុបចោលការកក់ពិសេស - Manager/Super Admin Exclusive)
+     * Force Cancel Reservation (លុបចោលការកក់ពិសេស - Super Admin Exclusive)
      */
     public function forceCancelReservation(Request $request, Reservation $reservation)
     {
         $user = Auth::user() ?? User::where('role', 'admin')->first();
         if (!$user || !$user->canForceCancelReservations()) {
-            return back()->with('error', __('មានតែ Manager ឬ Super Admin ទើបមានសិទ្ធិលុបចោលការកក់បន្ទាន់។'));
+            return back()->with('error', __('មានតែ Super Admin ទើបមានសិទ្ធិលុបចោលការកក់បន្ទាន់។'));
         }
 
         $reason = trim($request->input('reason', ''));
@@ -910,7 +910,7 @@ class BorrowController extends Controller
 
             $reservation->update([
                 'status' => 'Cancelled',
-                'notes' => ($reservation->notes ? $reservation->notes . ' | ' : '') . 'Force cancelled by Manager: ' . $reason,
+                'notes' => ($reservation->notes ? $reservation->notes . ' | ' : '') . 'Force cancelled by Admin: ' . $reason,
             ]);
 
             // Restock book if it was held
@@ -927,7 +927,7 @@ class BorrowController extends Controller
                     'type' => 'reservation_force_cancelled',
                     'recipient_role' => 'user',
                     'title' => 'ការកក់ត្រូវបានលុបចោលពិសេស (Reservation Force Cancelled)',
-                    'message' => 'ប្រធានគ្រប់គ្រងបានសម្រេចលុបចោលការកក់សៀវភៅ "' . ($reservation->book?->title ?? 'Book') . '" របស់អ្នក ដោយសារមូលហេតុ៖ ' . $reason . '។ សូមអភ័យទោសចំពោះការរអាក់រអួល!',
+                    'message' => 'អភិបាលប្រព័ន្ធបានសម្រេចលុបចោលការកក់សៀវភៅ "' . ($reservation->book?->title ?? 'Book') . '" របស់អ្នក ដោយសារមូលហេតុ៖ ' . $reason . '។ សូមអភ័យទោសចំពោះការរអាក់រអួល!',
                     'action_url' => route('reservations.index'),
                     'is_read' => false,
                 ]);

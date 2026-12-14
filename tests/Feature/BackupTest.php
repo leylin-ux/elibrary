@@ -24,12 +24,10 @@ class BackupTest extends TestCase
         $response->assertRedirect(route('dashboard'));
     }
 
-    public function test_manager_cannot_access_backup_page(): void
+    public function test_guest_cannot_access_backup_page(): void
     {
-        $manager = User::where('role', 'manager')->first();
-
-        $response = $this->actingAs($manager)->get(route('backups.index'));
-        $response->assertStatus(403);
+        $response = $this->get(route('backups.index'));
+        $response->assertRedirect(route('login'));
     }
 
     public function test_super_admin_can_view_backup_page_in_khmer(): void

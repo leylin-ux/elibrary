@@ -32,19 +32,6 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('password'),
         ]);
 
-        // 1.1 Manager User (ប្រធានគ្រប់គ្រងបណ្ណាល័យ)
-        $manager = User::create([
-            'name' => 'Dara Vichea (ប្រធានបណ្ណាល័យ)',
-            'email' => 'manager@elibrary.com',
-            'card_id' => 'LIB-MGR-001',
-            'member_type' => 'Staff',
-            'status' => 'Active',
-            'photo' => 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
-            'phone' => '012 554 433',
-            'role' => 'manager',
-            'password' => Hash::make('password'),
-        ]);
-
         // 2. Members / Students & Teachers & External General Members
         $membersData = [
             [

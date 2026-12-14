@@ -24,7 +24,7 @@ class SmartFeaturesTest extends TestCase
 
         $response = $this->get(route('dashboard'));
         $response->assertStatus(200);
-        $response->assertSee('សៀវភៅណែនាំឆ្លាតវៃសម្រាប់និស្សិត');
+        $response->assertSee('សៀវភៅណែនាំសម្រាប់និស្សិត');
     }
 
     public function test_books_catalog_can_filter_by_academic_year()

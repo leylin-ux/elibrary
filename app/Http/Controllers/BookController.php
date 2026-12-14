@@ -785,7 +785,7 @@ class BookController extends Controller
     {
         $user = \Illuminate\Support\Facades\Auth::user() ?? \App\Models\User::where('role', 'admin')->first();
         if ($user && ! $user->canDeleteBooks()) {
-            return back()->with('error', __('Only the Library Manager or Super Admin can delete books from the system.'));
+            return back()->with('error', __('Only library administrators can delete books from the system.'));
         }
 
         if ($book->activeBorrows()->exists()) {
